@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Portfolio: Products & Projects | Such Software",
-    description: "Explore Such Software's products: headless Webshops, apps and games you can play in your browser, Smirk and Hash Bags wallets, the Neroswap aggregator, and what is in development.",
+    description: "Explore Such Software's products: headless Webshops, apps and games you can play in your browser, Smirk and Hash Bags wallets, the Neroswap aggregator, the 10 Minute Blocks video series, and what is in development.",
     path: "/products",
   }),
 };
@@ -146,6 +146,15 @@ const products: Product[] = [
     comingSoon: true,
   },
   {
+    slug: "10-minute-blocks",
+    title: "10 Minute Blocks",
+    description: "A show in ten-minute blocks: conversations with founders and about the things that trip people up, from crypto custody to burnout. Every block comes with the full conversation and its transcript. Coming to 10minuteblocks.com.",
+    color: "emerald",
+    icon: "/images/products/10-minute-blocks.png",
+    releaseDate: null,
+    comingSoon: true,
+  },
+  {
     slug: "mushroom-capital",
     title: "Mushroom Capital",
     description: "A cozy 3D idle game where you build and tend a living fungal ecosystem. Grow your colony, bank Capital, and prestige with Heirloom Spores. Tilt-shift toybox worlds, mobile-first with web and desktop cross-progression. Soft launch this summer.",
@@ -166,7 +175,7 @@ export default function ProductsPage() {
             Portfolio
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Products &amp; projects: commerce platforms, apps and games, wallets and crypto tools, and what is in development.
+            Products &amp; projects: commerce platforms, apps and games, wallets and crypto tools, a video series, and what is in development.
           </p>
         </div>
 

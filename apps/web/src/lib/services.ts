@@ -114,12 +114,14 @@ const gamesProof: Proof[] = [
   { title: "Custom builds", blurb: "Real-time web apps, multiplayer experiences, and live dashboards on Next.js, Socket.io, and WebRTC.", img: "/images/products/custom-websites.svg", href: "/products/custom-websites", tag: "Live" },
 ];
 
-// Barns/nuclear/Numchangers are the science + math anchors; Zero-Day Defender, Bloomword, and
-// Vegan IQ are the edutainment titles (Bloomword + Vegan IQ are cross-listed from Games & Apps:
-// they are genuinely both a game we ship AND a game that teaches).
+// Barns/nuclear/radiation.space/Numchangers are the science + math anchors; Zero-Day Defender,
+// Bloomword, and Vegan IQ are the edutainment titles (Bloomword + Vegan IQ are cross-listed from
+// Games & Apps: they are genuinely both a game we ship AND a game that teaches).
+// radiation.space's blurb is taken from its own home page and wiki, not written fresh.
 const educationProof: Proof[] = [
   { title: "Barns & Neutrons", blurb: "A cozy exploration-puzzle game across the real Chart of Nuclides: capture neutrons, coax decays, and learn honest nuclear physics. Our premiere visual work.", img: "/images/products/barns-and-neutrons.svg", href: "/products/barns-and-neutrons", tag: "Coming soon" },
   { title: "Nuclear consulting & training", blurb: "PhD-led radiation-science teaching: Monte Carlo methods with GEANT4, shielding and dose fundamentals, detector physics, and open-source labs.", href: "https://jwinterm.github.io/geant4-radiation-labs/", tag: "Service" },
+  { title: "radiation.space", blurb: "Space radiation in 3D: the particles and photons of space from the heliosphere down to low Earth orbit, with spectra, shielding, and dose at any point, and every number traced to a paper, a standard, or a dataset. Built for learning and early trade studies; MIT-licensed.", href: "https://radiation.space", tag: "Live" },
   { title: "Numchangers", blurb: "A kids math game (ages 5-8) where numbers morph into dots, shapes, and 3D characters, so arithmetic becomes a visible action instead of a quiz. Godot, mobile-first.", tag: "Early" },
   { title: "Zero-Day Defender", blurb: "A cybersecurity edutainment game: learn how real attacks and defenses work by playing through them, from phishing and passwords to zero-days.", tag: "Coming soon" },
   { title: "Bloomword", blurb: "Vocabulary as play: a daily word game where every word you find grows a living 3D typographic tree. Free in the browser, on iOS and Android.", img: "/images/products/bloomword.png", href: "/products/bloomword", tag: "Live" },
