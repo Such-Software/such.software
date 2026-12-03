@@ -17,6 +17,12 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // Crypto & payments has a page of its own; this was its address as a services pillar.
+        source: "/services/crypto",
+        destination: "/crypto",
+        permanent: true,
+      },
+      {
         // the short address radiation.space's footer links to
         source: "/radiationspace",
         destination: "/products/radiation-space",

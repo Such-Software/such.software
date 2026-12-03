@@ -1,7 +1,8 @@
 'use client';
 
-import { FaApple, FaGooglePlay } from "react-icons/fa6";
+import { FaApple, FaGooglePlay, FaPlay } from "react-icons/fa6";
 import { Button } from "@repo/ui/components/button";
+import { appBySlug, type AppSlug } from "@/lib/apps";
 
 type StoreLink = {
   platform: "apple" | "google";
@@ -11,7 +12,11 @@ type StoreLink = {
 
 type StoreButtonsProps = {
   links: StoreLink[];
+  /** The playable web build. Rendered first and as the primary button: no install, no store. */
+  play?: string;
   extraLinks?: { href: string; label: string }[];
+  /** Tighter buttons, for a row that has to fit beside other content. */
+  compact?: boolean;
 };
 
 const platformConfig = {
@@ -19,70 +24,72 @@ const platformConfig = {
   google: { icon: FaGooglePlay, label: "Google Play" },
 } as const;
 
-export function StoreButtons({ links, extraLinks }: StoreButtonsProps) {
+export function StoreButtons({ links, play, extraLinks, compact }: StoreButtonsProps) {
+  const size = compact ? "default" : "lg";
   return (
-    <div className="flex flex-wrap gap-4 not-prose">
+    <div className={`flex flex-wrap not-prose ${compact ? "gap-3" : "gap-4"}`}>
+      {play && (
+        <Button asChild size={size}>
+          <a href={play} target="_blank" rel="noopener noreferrer">
+            <FaPlay className="h-4 w-4 mr-2" aria-hidden="true" />
+            Play in your browser
+          </a>
+        </Button>
+      )}
       {links.map(({ platform, href }) => {
         const { icon: Icon, label } = platformConfig[platform];
         if (href === null) {
           return (
-            <Button key={platform} variant="outline" size="lg" disabled>
+            <Button key={platform} variant="outline" size={size} disabled>
               <Icon className="h-5 w-5 mr-2" aria-hidden="true" />
               {label}: Coming Soon
             </Button>
           );
         }
         return (
-          <a key={platform} href={href} target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="lg">
+          <Button key={platform} asChild variant="outline" size={size}>
+            <a href={href} target="_blank" rel="noopener noreferrer">
               <Icon className="h-5 w-5 mr-2" aria-hidden="true" />
               {label}
-            </Button>
-          </a>
+            </a>
+          </Button>
         );
       })}
       {extraLinks?.map(({ href, label }) => (
-        <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" size="lg">
+        <Button key={href} asChild variant="outline" size={size}>
+          <a href={href} target="_blank" rel="noopener noreferrer">
             {label}
-          </Button>
-        </a>
+          </a>
+        </Button>
       ))}
     </div>
   );
 }
 
+/** Play first, stores second, then the app's own shop: the order every app surface uses. */
+export function AppButtons({ slug, extraLinks, compact }: { slug: AppSlug; extraLinks?: { href: string; label: string }[]; compact?: boolean }) {
+  const app = appBySlug(slug);
+  return (
+    <StoreButtons
+      compact={compact}
+      play={app.play}
+      links={app.stores}
+      extraLinks={[{ href: app.shop, label: "Shop" }, ...(extraLinks ?? [])]}
+    />
+  );
+}
+
 // Pre-configured components for use in MDX blog posts
 export function VeganIqStoreButtons() {
-  return (
-    <StoreButtons links={[
-      { platform: "google", href: "https://play.google.com/store/apps/details?id=com.veganiq.vegan_iq" },
-      { platform: "apple", href: "https://apps.apple.com/us/app/vegan-iq-plant-based-trivia/id6761139580" },
-    ]} />
-  );
+  return <AppButtons slug="vegan-iq" />;
 }
 
 export function SuchoiceStoreButtons() {
-  return (
-    <StoreButtons links={[
-      { platform: "google", href: "https://play.google.com/store/apps/details?id=com.suchsoftware.suchoice" },
-      { platform: "apple", href: "https://apps.apple.com/us/app/suchoice/id6759626658" },
-    ]} />
-  );
+  return <AppButtons slug="suchoice" />;
 }
 
 export function SuchMoonLaunchStoreButtons() {
-  return (
-    <StoreButtons
-      links={[
-        { platform: "google", href: "https://play.google.com/store/apps/details?id=com.suchsoftware.suchmoonlaunch" },
-        { platform: "apple", href: "https://apps.apple.com/us/app/such-moon-launch/id6767909623" },
-      ]}
-      extraLinks={[
-        { href: "https://moonlaunch.such.software", label: "Play on Web" },
-      ]}
-    />
-  );
+  return <AppButtons slug="such-moon-launch" />;
 }
 
 export function WownerogueLinks() {
@@ -101,15 +108,9 @@ export function WownerogueLinks() {
 
 export function BauhausEchoStoreButtons() {
   return (
-    <StoreButtons
-      links={[
-        { platform: "apple", href: "https://apps.apple.com/us/app/bauhaus-echo/id6759010657" },
-        { platform: "google", href: "https://play.google.com/store/apps/details?id=com.suchsoftware.bauhausecho" },
-      ]}
-      extraLinks={[
-        { href: "https://bauhaus.such.software", label: "Play on Web" },
-        { href: "https://suchsoftware.itch.io/bauhaus-echo", label: "itch.io: $2" },
-      ]}
+    <AppButtons
+      slug="bauhaus-echo"
+      extraLinks={[{ href: "https://suchsoftware.itch.io/bauhaus-echo", label: "itch.io: $2" }]}
     />
   );
 }

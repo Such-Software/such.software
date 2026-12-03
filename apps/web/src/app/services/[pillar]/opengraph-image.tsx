@@ -1,5 +1,5 @@
 import { gameOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
-import { pillars, pillarBySlug } from "@/lib/services";
+import { subpagePillars, pillarBySlug } from "@/lib/services";
 
 export const alt = "Such Software services";
 export const size = OG_SIZE;
@@ -7,7 +7,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 // Prebuild one card per pillar (matches the page's dynamicParams=false).
 export function generateStaticParams() {
-  return pillars.map((p) => ({ pillar: p.slug }));
+  return subpagePillars.map((p) => ({ pillar: p.slug }));
 }
 
 // Hex accents for the OG card (the pages use Tailwind stems; ImageResponse needs literal colours).

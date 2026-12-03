@@ -1,7 +1,9 @@
 import { Card } from "@repo/ui/components/card";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { HoverVignette } from "@/components/showcase/hover-vignette";
+import { apps } from "@/lib/apps";
 
 // Literal class strings per color so Tailwind's JIT keeps them (no dynamic interpolation).
 // The colour tint + border only paint on hover/focus (via the `group/tile` link); at rest
@@ -29,6 +31,16 @@ const imgBorder: Record<string, string> = {
   emerald: "border-emerald-500/10",
   blue: "border-blue-500/10",
   green: "border-green-500/10",
+};
+// The pulse ring's colour. A literal per tile colour because it feeds a CSS custom property
+// (the conic gradient in globals.css), which Tailwind classes cannot reach.
+const accentHex: Record<string, string> = {
+  orange: "#f97316",
+  yellow: "#eab308",
+  amber: "#f59e0b",
+  emerald: "#10b981",
+  blue: "#3b82f6",
+  green: "#22c55e",
 };
 const spanClass: Record<number, string> = {
   1: "md:col-span-1",
@@ -59,41 +71,89 @@ type Item = {
    *   poster: /showcase/vignettes/<slug>.png   (transparent RGBA PNG)
    */
   vignette?: { webm: string; poster: string; webmDark?: string; posterDark?: string; mp4?: string; fit?: "contain" | "cover" };
+  /**
+   * The app-family tile: instead of one piece of art it shows the five apps side by side,
+   * each as a capture of its live web build. `image` and `alt` are unused for this tile.
+   */
+  family?: boolean;
 };
 
 // Five tiles over a 3x3 grid: Webshops is the 2x2 feature (the SQUARE 720x720 morph reel,
-// so the shops show real vertical), Smirk + Bloomword stack to its right, Barns (2x1) and
-// Vegan IQ close the bottom row. Auto-placement fills exactly: (r1-2,c1-2) / (r1,c3) /
-// (r2,c3) / (r3,c1-2) / (r3,c3).
+// so the shops show real vertical), Smirk + Occupy Wallets stack to its right, the app family
+// (2x1) and Hash Bags close the bottom row. Auto-placement fills exactly: (r1-2,c1-2) /
+// (r1,c3) / (r2,c3) / (r3,c1-2) / (r3,c3).
 // Videos play on hover/focus on desktop and while on screen on no-hover (touch) devices.
 const items: Item[] = [
   { name: "Webshops", tagline: "Custom storefronts we build and host. One platform, unlimited possibilities.", color: "emerald", span: 2, rows: 2, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
   // 3D smirk coin (our engine + sg_outline inset ink): rests smirk-up, hover tosses it with a
   // decelerating end-over-end tumble (the suchoice coin-flip feel), lands $-up, half-flips home.
   { name: "Smirk Wallet", tagline: "Non-custodial browser wallet with social tipping.", color: "amber", span: 1, image: "/images/products/smirk-wallet.png", alt: "Smirk Wallet browser extension", href: "https://smirk.cash", external: true, vignette: { webm: "/showcase/vignettes/smirk.webm", poster: "/showcase/vignettes/smirk.png" } },
-  // Transparent chroma-keyed vignette (the engine can't emit real alpha, hence the BW_FLAT magenta key):
-  // full-bloom tree at rest, hover retracts and regrows it. Palindrome loop, seam 0.0.
-  { name: "Bloomword", tagline: "A word game where every answer grows the tree.", color: "green", span: 1, image: "/images/products/bloomword.png", alt: "Bloomword, a word game about growing a tree", href: "/products/bloomword", vignette: { webm: "/showcase/vignettes/bloomword.webm", poster: "/showcase/vignettes/bloomword.png" } },
-  // Single theme-independent asset: the INSET black silhouette stroke (sg_outline) sits ON the yellow letters, so one
-  // baked alpha render reads on both light and dark tiles; no per-theme pair needed (a 3D->web pipeline win).
-  { name: "Barns & Neutrons", tagline: "Cozy puzzle expedition across the real Chart of Nuclides.", color: "amber", span: 2, image: "/images/products/barns-and-neutrons.svg", alt: "Barns & Neutrons, a game about the Chart of Nuclides", href: "/products/barns-and-neutrons", vignette: { webm: "/showcase/vignettes/barns.webm", poster: "/showcase/vignettes/barns.png" } },
-  // Cover reel from the vegan-IQ social pipeline: logo panel at rest, card-flips to a real
-  // quiz question (unanswered -> answered) on hover, flips back for a perfect loop seam.
-  { name: "Vegan IQ", tagline: "Plant-based trivia game.", color: "green", span: 1, image: "/showcase/reels/vegan-iq.jpg", alt: "Vegan IQ plant-based trivia game", href: "/products/vegan-iq", vignette: { webm: "/showcase/reels/vegan-iq.webm", poster: "/showcase/reels/vegan-iq.jpg", mp4: "/showcase/reels/vegan-iq.mp4", fit: "cover" } },
+  // Real client work: the artist storefront we have hosted since day one, next to the demo shops.
+  { name: "Occupy Wallets", tagline: "An artist's storefront we have built and hosted for five years.", color: "orange", span: 1, image: "/images/products/occupy-wallets.png", alt: "Paintings from the Occupy Wallets shop", href: "https://occupywallets.art", external: true },
+  // The five apps as one family. The tagline names them, so the captures are decorative to a
+  // screen reader (empty alt) and the link's accessible name stays one readable sentence.
+  { name: "Five apps, one account", tagline: `${apps.slice(0, -1).map((a) => a.name).join(", ")}, and ${apps[apps.length - 1].name}. Play in your browser.`, color: "blue", span: 2, image: "", alt: "", href: "/apps", family: true },
+  // Our second crypto product, so the grid shows the range: commerce, client work, crypto, apps.
+  { name: "Hash Bags", tagline: "Non-custodial multi-chain wallet for phones.", color: "emerald", span: 1, image: "/images/products/hash-bags-animated.svg", alt: "Hash Bags wallet app icon", href: "/products/hash-bags" },
 ];
+
+// The fan the five captures rest in: outer screens sit lower and lean out, the middle one
+// stands straight. On hover/focus they level out one after another (see .family-screen in
+// globals.css). Indexed by position, so it stays symmetric if the family changes size.
+function fanStyle(i: number, count: number): CSSProperties {
+  const offset = i - (count - 1) / 2;
+  return {
+    "--i": i,
+    "--rest-y": `${Math.abs(offset) * 9}px`,
+    "--rest-r": `${offset * 2.5}deg`,
+  } as CSSProperties;
+}
+
+/**
+ * Five live web builds, side by side. Real captures of each game running in a browser, not
+ * mockups; lazy-loaded through next/image at the size they are shown, in boxes whose size
+ * is fixed by the grid, so they cost nothing above the fold and shift nothing when they land.
+ */
+function FamilyFan() {
+  return (
+    <div className="absolute inset-x-4 bottom-0 top-24 z-10 grid grid-cols-5 gap-2 sm:gap-4 px-1 sm:px-8 pt-4 overflow-hidden">
+      {apps.map((app, i) => (
+        <div
+          key={app.slug}
+          className="family-screen relative self-end aspect-[480/935] md:aspect-auto md:self-stretch overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-lg"
+          style={fanStyle(i, apps.length)}
+        >
+          <Image
+            src={app.screen}
+            alt=""
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 768px) 18vw, 130px"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function BentoCard({ item, delay }: { item: Item; delay: number }) {
   // Feature tiles (a live vignette) drop the static screenshot, since the transparent poster is the
   // rest state, and grow + lift above their neighbours on hover so the animation is the focus.
-  const feature = !!item.vignette;
+  const feature = !!item.vignette || !!item.family;
   const inner = (
     <Card className={`h-full glass-card group min-h-[300px] rounded-[2.5rem] ${cardBg[item.color]} cursor-pointer`}>
+      {/* The brand pulse, as a light that travels the tile's edge while it is hovered or
+          focused. Decorative, and absent entirely under prefers-reduced-motion. */}
+      <span aria-hidden="true" className="bento-pulse" />
       <div className="absolute inset-x-0 top-0 z-20 p-6 bg-gradient-to-b from-background/95 to-transparent pointer-events-none">
         <h3 className={`text-xl font-bold ${titleColor[item.color]}`}>{item.name}</h3>
         <p className="text-sm mt-1 text-foreground font-semibold">{item.tagline}</p>
       </div>
+      {item.family ? (
+        <FamilyFan />
+      ) : (
       <div className={`absolute inset-x-4 bottom-4 top-24 rounded-lg overflow-hidden z-10 bg-black/5 dark:bg-white/5 border ${imgBorder[item.color]} shadow-inner`}>
-        {feature ? (
+        {item.vignette ? (
           <HoverVignette
             webm={item.vignette!.webm}
             poster={item.vignette!.poster}
@@ -112,6 +172,7 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
           />
         )}
       </div>
+      )}
     </Card>
   );
 
@@ -120,7 +181,7 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
       ? " relative z-0 transition-transform duration-500 ease-out will-change-transform motion-safe:hover:scale-[1.05] motion-safe:hover:z-30 focus-visible:z-30"
       : ""
   }`;
-  const style = { animationDelay: `${delay}ms` };
+  const style = { animationDelay: `${delay}ms`, "--tile-accent": accentHex[item.color] } as CSSProperties;
 
   return item.external ? (
     <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} style={style}>
@@ -135,10 +196,10 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
 
 export const PortfolioGrid = () => {
   return (
-    <section className="grid grid-cols-1 md:grid-cols-3 auto-rows-[300px] gap-6 w-full max-w-7xl mx-auto p-4 z-10 relative">
+    <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[300px] gap-6 w-full max-w-7xl mx-auto p-4 z-10 relative">
       {items.map((item, i) => (
         <BentoCard key={item.name} item={item} delay={i * 75} />
       ))}
-    </section>
+    </div>
   );
 };

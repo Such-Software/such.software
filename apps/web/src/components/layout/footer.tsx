@@ -34,6 +34,8 @@ export function Footer() {
             <h3 className="text-lg font-bold">Links</h3>
             <nav className="flex flex-col gap-2 text-sm text-muted-foreground">
               <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
+              <Link href="/apps" className="hover:text-primary transition-colors">Apps &amp; Games</Link>
+              <Link href="/crypto" className="hover:text-primary transition-colors">Cryptocurrency</Link>
               <Link href="/about" className="hover:text-primary transition-colors">About</Link>
               <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
-import { pillars } from "@/lib/services";
+import { subpagePillars } from "@/lib/services";
 import { staticRoutes } from "@/lib/routes";
 
 /**
@@ -20,7 +20,8 @@ const RANK: Record<
   "/services": { changeFrequency: "monthly", priority: 0.9 },
   "/blog": { changeFrequency: "weekly", priority: 0.8 },
   "/about": { changeFrequency: "monthly", priority: 0.7 },
-  "/apps": { changeFrequency: "monthly", priority: 0.5 },
+  "/apps": { changeFrequency: "monthly", priority: 0.8 },
+  "/crypto": { changeFrequency: "monthly", priority: 0.9 },
   "/support": { changeFrequency: "monthly", priority: 0.5 },
   "/privacy": { changeFrequency: "yearly", priority: 0.3 },
   "/privacy/shops": { changeFrequency: "yearly", priority: 0.3 },
@@ -47,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // every page as "modified now" on every build, which is noise that dilutes the freshness
   // signal. Bump this when the site's static content meaningfully changes. (Blog posts carry
   // their own per-post dates below.)
-  const updated = new Date("2026-09-05");
+  const updated = new Date("2026-12-02");
 
   const staticPages: MetadataRoute.Sitemap = staticRoutes().map((route) => ({
     url: route === "/" ? base : `${base}${route}`,
@@ -56,8 +57,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // The service pillars are a dynamic segment, so the tree cannot see them: like blog posts,
-  // their URLs come from the data that generates them.
-  const pillarPages: MetadataRoute.Sitemap = pillars.map((pillar) => ({
+  // their URLs come from the data that generates them. A pillar with a page of its own is a
+  // static route and is already in the list above.
+  const pillarPages: MetadataRoute.Sitemap = subpagePillars.map((pillar) => ({
     url: `${base}/services/${pillar.slug}`,
     lastModified: updated,
     changeFrequency: "monthly",

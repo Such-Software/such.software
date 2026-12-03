@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaHouse, FaBoxesStacked, FaNewspaper, FaCircleInfo, FaGear } from "react-icons/fa6";
+import { FaHouse, FaBoxesStacked, FaNewspaper, FaCircleInfo, FaGear, FaGamepad, FaCoins } from "react-icons/fa6";
 
 const navItems = [
   { href: "/", label: "Home", icon: FaHouse },
   { href: "/products", label: "Portfolio", icon: FaBoxesStacked },
+  { href: "/apps", label: "Apps", icon: FaGamepad },
+  { href: "/crypto", label: "Crypto", icon: FaCoins },
   { href: "/services", label: "Services", icon: FaGear },
   { href: "/blog", label: "Blog", icon: FaNewspaper },
   { href: "/about", label: "About", icon: FaCircleInfo },
@@ -30,11 +32,11 @@ export function MobileNav({ visible = true }: { visible?: boolean }) {
 
   return (
     <nav
-      className={`fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-xl border-t border-border/50 transition-all duration-300 ${visibilityClasses}`}
+      className={`fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background border-t border-border/50 transition-all duration-300 ${visibilityClasses}`}
       aria-label="Mobile navigation"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="flex justify-around items-center h-16 px-2">
+      <div className="flex justify-around items-center h-16 px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -42,7 +44,7 @@ export function MobileNav({ visible = true }: { visible?: boolean }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg transition-colors ${
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 rounded-lg transition-colors ${
                 active
                   ? "text-primary"
                   : "text-muted-foreground hover:text-foreground"

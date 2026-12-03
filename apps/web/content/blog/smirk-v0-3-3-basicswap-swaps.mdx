@@ -1,0 +1,38 @@
+---
+title: "Smirk Wallet v0.3.3: BasicSwap-compatible swaps"
+date: "2026-12-02"
+excerpt: "v0.3.3 is live with initial BasicSwap DEX-compatible swaps. v0.3.4 will run Tor in the desktop wallet and route all of its traffic through it."
+draft: false
+---
+
+v0.3.3 is live. The desktop builds for macOS, Windows and Linux are on the
+[downloads page](https://smirk.cash/downloads), and the release notes are on
+[GitHub](https://github.com/Such-Software/smirk-monorepo/releases/tag/v0.3.3).
+
+## Swaps
+
+v0.3.3 has initial [BasicSwap DEX](https://basicswapdex.com)-compatible swaps. You trade
+directly with a peer running BasicSwap. No custodian and no swap service sits in the middle.
+
+LTC/WOW and BTC/XMR are both in beta. Start with a small amount and keep the recovery file
+the wallet gives you for each swap.
+
+We will keep building peer-to-peer swaps in future releases, including EigenSwap-compatible
+swaps. v0.3.3 already has initial EigenSwap support on desktop, but trading is not available
+yet.
+
+## Your own backend
+
+You can run your own backend since v0.3.1. The backend host is a wallet setting, and the
+server, [smirk-backend-core](https://github.com/Such-Software/smirk-backend-core), is MIT
+licensed. Our [v0.3.0 post](/blog/smirk-v0-3-0-nostr-and-self-hosting) covers what the
+backend stores and which origins the wallet accepts.
+
+## Tor
+
+v0.3.4 is next. It runs Tor in the desktop version and routes all of the desktop wallet's
+traffic through Tor. The browser extension can connect through the desktop app, so its
+traffic also goes through Tor.
+
+After that we will add better Tor support and other transports, like I2P and maybe
+Reticulum.

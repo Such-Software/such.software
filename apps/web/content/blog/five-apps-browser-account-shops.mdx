@@ -1,0 +1,83 @@
+---
+title: "Our five apps now run in the browser, with one account and a shop"
+date: "2026-12-02"
+excerpt: "Bauhaus Echo, Bloomword, Such Moon Launch, SuChoice and Vegan IQ now play in a web browser and on Windows, macOS and Linux. One Such Software account signs in to all of them, and each app has a shop for Premium and merch."
+draft: false
+---
+
+All five of our apps now run in a web browser, and all five have Windows, macOS and Linux
+builds on the app's own site. One Such Software account signs in to every one of them. Each
+app also has a shop that sells its Premium unlock and merch.
+
+| App | Play in the browser | Site and desktop downloads | Shop |
+|---|---|---|---|
+| Bauhaus Echo | [play.bauhausecho.com](https://play.bauhausecho.com) | [bauhausecho.com](https://bauhausecho.com) | [shop.bauhausecho.com](https://shop.bauhausecho.com) |
+| Bloomword | [play.bloomword.earth](https://play.bloomword.earth) | [bloomword.earth](https://bloomword.earth) | [shop.bloomword.earth](https://shop.bloomword.earth) |
+| Such Moon Launch | [play.moonlaunch.space](https://play.moonlaunch.space) | [moonlaunch.space](https://moonlaunch.space) | [shop.moonlaunch.space](https://shop.moonlaunch.space) |
+| SuChoice | [play.suchoice.com](https://play.suchoice.com) | [suchoice.com](https://suchoice.com) | [shop.suchoice.com](https://shop.suchoice.com) |
+| Vegan IQ | [app.veganiq.site](https://app.veganiq.site) | [veganiq.site](https://veganiq.site) | [shop.veganiq.site](https://shop.veganiq.site) |
+
+## What runs where
+
+The browser versions need no install and no account. SuChoice has every mode in the browser,
+but Snap & Decide takes typed choices there instead of a photo.
+
+The desktop versions are Bauhaus Echo 1.7.7, Bloomword 1.1.3, Such Moon Launch 1.3.0,
+SuChoice 2.0.0 and Vegan IQ 2.0.0. Bauhaus Echo's desktop builds are code signed. The other
+four are not signed yet, so macOS and Windows will ask before opening them. Every download
+page lists SHA-256 checksums.
+
+The App Store and Google Play versions are behind the web and desktop builds. Vegan IQ is
+2.0.0 on the web and 1.5.18 in the stores. SuChoice is 2.0.0 on the web and 1.3.0 in the
+stores. The store updates are coming soon.
+
+## One account
+
+A Such Software account signs in to all five apps and to their shops. You can sign in with
+an email address (one-time code or password), Apple, Google or GitHub.
+
+Sign-in works today in the browser versions, the desktop versions and the shops. On phones
+it arrives with the store updates, because the versions in the stores now were built before
+the account existed.
+
+## What you buy follows the account
+
+Premium bought in an app's shop belongs to your Such Software account, not to a device. Sign
+in to the app with the same account and the unlock is there. In the browser and desktop
+versions, the Buy button opens the shop page.
+
+A refund removes the unlock it paid for.
+
+Everything is a one-time purchase. There are no subscriptions.
+
+- Bauhaus Echo Premium: USD 1.99
+- Bloomword Premium: USD 2.99
+- Such Moon Launch: Unlimited Races for USD 1.99, plus Moonrock packs
+- SuChoice: Unlimited Dice Games and Unlock All Themes, USD 0.99 each. Unlimited Snap Reads is sold only in the phone app.
+- Vegan IQ Premium: USD 1.99
+
+Purchases made through the App Store or Google Play still belong to your Apple or Google
+account, and they restore on your phone without signing in, as before.
+
+## The shops
+
+Each shop sells the app's unlocks and four merch items: a mug, an organic tote, a sticker
+and a unisex tee. Merch is printed on demand and shipped by our print partner. Card payments
+go through Stripe.
+
+The five shops are tenants on one [MedusaJS](https://medusajs.com) v2 backend with a Next.js
+storefront. It is the same multi-tenant platform that runs
+[our webshops](/blog/crypto-checkout-infrastructure). The shops sign you in through the same
+account service as the apps, which is how an order ends up on the right account.
+
+## Built with
+
+Bloomword and Such Moon Launch are Godot, exported to WebAssembly for the browser. SuChoice
+and Vegan IQ are Flutter. Bauhaus Echo is libGDX, compiled to JavaScript with GWT. That is
+three engines for five apps.
+
+## Coming soon
+
+- App Store and Google Play updates for all five apps, with sign-in
+- Bloomword progress sync between devices
+- Code signing for the other four desktop apps

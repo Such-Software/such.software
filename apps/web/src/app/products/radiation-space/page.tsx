@@ -5,12 +5,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
-  title: "radiation.space: The Space Radiation Environment in 3D | Such Software",
-  description:
-    "radiation.space shows the particles and photons of space, from the heliosphere to low Earth orbit, with spectra, shielding and dose at any point. Every number traces to a paper, a standard or a dataset. Free, in the browser.",
-  alternates: { canonical: "/products/radiation-space" },
+  ...pageMetadata({
+    title: "radiation.space: The Space Radiation Environment in 3D | Such Software",
+    description:
+      "radiation.space shows the particles and photons of space, from the heliosphere to low Earth orbit, with spectra, shielding and dose at any point. Every number traces to a paper, a standard or a dataset. Free, in the browser.",
+    path: "/products/radiation-space",
+    socialTitle: "radiation.space: The Space Radiation Environment in 3D",
+    socialDescription:
+      "Radiation belts, cosmic rays and solar storms in 3D, with spectra, shielding and dose at any point. Sourced, free, in the browser.",
+  }),
   keywords: [
     "space radiation",
     "radiation belts",
@@ -21,13 +27,6 @@ export const metadata: Metadata = {
     "spacecraft shielding",
     "radiation.space",
   ],
-  openGraph: {
-    title: "radiation.space: The Space Radiation Environment in 3D",
-    description:
-      "Radiation belts, cosmic rays and solar storms in 3D, with spectra, shielding and dose at any point. Sourced, free, in the browser.",
-    type: "website",
-    url: "/products/radiation-space",
-  },
 };
 
 const SITE = "https://radiation.space";
