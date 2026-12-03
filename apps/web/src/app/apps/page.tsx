@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const shared = [
   {
     title: "Play in your browser",
-    body: "Every game here runs on the web. Open the link and play: nothing to install, and it is free to start.",
+    body: "Every game here runs in the browser. Nothing to install, and free to start.",
   },
   {
     title: "One Such Software account",
@@ -90,7 +90,7 @@ export default function AppsPage() {
         <ScrollReveal as="section" className="mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">One account, every device</h2>
           <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed mb-8">
-            The five share one platform, so you set things up once.
+            One account and one set of purchases for all five.
           </p>
           <div className="grid sm:grid-cols-2 gap-6">
             {shared.map((s) => (
