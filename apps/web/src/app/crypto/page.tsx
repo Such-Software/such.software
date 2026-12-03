@@ -50,7 +50,7 @@ const integration: Proof[] = [
   },
   {
     title: "Payments integration",
-    blurb: "Stripe and multi-processor integrations, reconciliation tooling, Monero and on-chain integration. The processor or wallet moves the money; we wire it in.",
+    blurb: "Stripe and other card processors, Monero and on-chain payments, and the reconciliation between them. Funds go to the merchant or the processor, never through us.",
     tag: "Service",
   },
   {
@@ -91,7 +91,7 @@ const sections = [
   },
   {
     heading: "Checkout and integration",
-    lead: "The client work: taking cryptocurrency and card payments inside a product without anyone new holding the money.",
+    lead: "Card and cryptocurrency payments for client products. The merchant or a licensed processor holds the funds.",
     items: integration,
   },
   {
@@ -126,8 +126,9 @@ export default function CryptoPage() {
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Cryptocurrency &amp; payments</h1>
             <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">{pillar.lead}</p>
             <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed mt-4">
-              Active in cryptocurrency since 2014. Below: the wallets we ship, the checkout
-              and integration work we do for clients, and the public tools we run.
+              We have worked in cryptocurrency since 2014. This page covers our wallets,
+              payment integration for clients, and the public tools we run for the Monero and
+              Wownero communities.
             </p>
           </div>
         </ScrollReveal>
@@ -161,7 +162,7 @@ export default function CryptoPage() {
         <ScrollReveal>
           <ServicesCta
             title="Add crypto to what you sell"
-            blurb="Tell us what you sell and how you get paid today. We scope the integration, and the funds stay with you or your processor from the first payment."
+            blurb="Tell us what you sell and how you take payments now, and we will scope the integration."
           />
         </ScrollReveal>
       </div>

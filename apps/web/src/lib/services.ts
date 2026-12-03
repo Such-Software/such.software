@@ -52,7 +52,7 @@ export const pillars: Pillar[] = [
     label: "Crypto & Payments",
     accent: "cyan",
     title: "Crypto & payments",
-    lead: "Software and integration for payments and cryptocurrency. The client, a licensed processor, or the user's own wallet holds the funds; we build the system around it and never take custody.",
+    lead: "Payment and cryptocurrency software. The client, a licensed processor, or the user's own wallet holds the funds. We never take custody.",
     card: "Payments and cryptocurrency integration. We never take custody of funds.",
     href: "/crypto",
     metaTitle: "Crypto & Payments Integration Software (Non-Custodial) | Such Software",
@@ -141,7 +141,7 @@ export const faqs: Faq[] = [
   { q: "Do you take revenue-share work?", a: "Yes. For a limited number of partners we build and operate products (such as webshops) for a share of revenue instead of a large upfront fee, so our incentives line up with yours.", pillars: ["commerce"] },
   { q: "Do you build for accessibility?", a: "Yes. We engineer front-ends to meet WCAG 2.2 AA and audit against it, alongside Core Web Vitals, as part of every project.", pillars: ["commerce", "games"] },
   { q: "Do you offer nuclear and radiation education?", a: "Yes. Our founder holds a PhD in radiation-detector materials and spent six years at Lawrence Livermore National Laboratory, plus shielding and spent-fuel work at Holtec. We teach radiation-science fundamentals and Monte Carlo methods, run GEANT4 training, and speak on these topics. Our GEANT4 radiation labs are published open-source (MIT / CC-BY). This is education and published methods.", pillars: ["education"] },
-  { q: "Do you ever hold customer funds?", a: "No. The client, a licensed processor, or the user's own wallet holds the funds. We build and integrate the software around it and never take custody.", pillars: ["crypto"] },
+  { q: "Do you ever hold customer funds?", a: "No. The client, a licensed processor, or the user's own wallet holds the funds. We write the software and never take custody.", pillars: ["crypto"] },
   { q: "Where are you based?", a: "We are a software studio in Kennett Square, Pennsylvania, working with clients remotely across the US and beyond.", pillars: ["commerce", "games", "crypto", "education"] },
   { q: "How does a project start?", a: "Reach out through the contact form with what you need. We scope it, propose an approach, and from there it can run as a fixed project or a performance-based revenue-share partnership.", pillars: ["commerce", "crypto"] },
 ];

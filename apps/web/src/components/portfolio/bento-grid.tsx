@@ -76,25 +76,27 @@ type Item = {
    * each as a capture of its live web build. `image` and `alt` are unused for this tile.
    */
   family?: boolean;
+  /** Full-bleed capture (object-cover, full opacity) instead of a contained icon. */
+  cover?: boolean;
 };
 
-// Five tiles over a 3x3 grid: Webshops is the 2x2 feature (the SQUARE 720x720 morph reel,
-// so the shops show real vertical), Smirk + Occupy Wallets stack to its right, the app family
-// (2x1) and Hash Bags close the bottom row. Auto-placement fills exactly: (r1-2,c1-2) /
-// (r1,c3) / (r2,c3) / (r3,c1-2) / (r3,c3).
+// Five tiles over a 3x3 grid: the app family is the 2x2 feature, Vegan IQ (the showcase app)
+// and Smirk stack to its right, then Webshops (its square reel fits a 1x1 exactly) and
+// radiation.space (2x1, a capture of the live site) close the bottom row. Auto-placement
+// fills exactly: (r1-2,c1-2) / (r1,c3) / (r2,c3) / (r3,c1) / (r3,c2-3).
 // Videos play on hover/focus on desktop and while on screen on no-hover (touch) devices.
 const items: Item[] = [
-  { name: "Webshops", tagline: "Custom storefronts we build and host. One platform, unlimited possibilities.", color: "emerald", span: 2, rows: 2, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
+  // The five apps as one family. The tagline names them, so the captures are decorative to a
+  // screen reader (empty alt) and the link's accessible name stays one readable sentence.
+  { name: "Five apps, one account", tagline: `${apps.slice(0, -1).map((a) => a.name).join(", ")}, and ${apps[apps.length - 1].name}. Play in your browser.`, color: "blue", span: 2, rows: 2, image: "", alt: "", href: "/apps", family: true },
+  // Cover reel from the vegan-IQ social pipeline: logo panel at rest, card-flips to a real
+  // quiz question (unanswered -> answered) on hover, flips back for a perfect loop seam.
+  { name: "Vegan IQ", tagline: "Plant-based trivia with a source behind every answer.", color: "green", span: 1, image: "/showcase/reels/vegan-iq.jpg", alt: "Vegan IQ plant-based trivia game", href: "/products/vegan-iq", vignette: { webm: "/showcase/reels/vegan-iq.webm", poster: "/showcase/reels/vegan-iq.jpg", mp4: "/showcase/reels/vegan-iq.mp4", fit: "cover" } },
   // 3D smirk coin (our engine + sg_outline inset ink): rests smirk-up, hover tosses it with a
   // decelerating end-over-end tumble (the suchoice coin-flip feel), lands $-up, half-flips home.
   { name: "Smirk Wallet", tagline: "Non-custodial browser wallet with social tipping.", color: "amber", span: 1, image: "/images/products/smirk-wallet.png", alt: "Smirk Wallet browser extension", href: "https://smirk.cash", external: true, vignette: { webm: "/showcase/vignettes/smirk.webm", poster: "/showcase/vignettes/smirk.png" } },
-  // Real client work: the artist storefront we have hosted since day one, next to the demo shops.
-  { name: "Occupy Wallets", tagline: "An artist's storefront we have built and hosted for five years.", color: "orange", span: 1, image: "/images/products/occupy-wallets.png", alt: "Paintings from the Occupy Wallets shop", href: "https://occupywallets.art", external: true },
-  // The five apps as one family. The tagline names them, so the captures are decorative to a
-  // screen reader (empty alt) and the link's accessible name stays one readable sentence.
-  { name: "Five apps, one account", tagline: `${apps.slice(0, -1).map((a) => a.name).join(", ")}, and ${apps[apps.length - 1].name}. Play in your browser.`, color: "blue", span: 2, image: "", alt: "", href: "/apps", family: true },
-  // Our second crypto product, so the grid shows the range: commerce, client work, crypto, apps.
-  { name: "Hash Bags", tagline: "Non-custodial multi-chain wallet for phones.", color: "emerald", span: 1, image: "/images/products/hash-bags-animated.svg", alt: "Hash Bags wallet app icon", href: "/products/hash-bags" },
+  { name: "Webshops", tagline: "Custom storefronts we build and host on our own platform.", color: "emerald", span: 1, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
+  { name: "radiation.space", tagline: "The space radiation environment in 3D, free in the browser.", color: "blue", span: 2, image: "/showcase/captures/radiation-space.webp", alt: "radiation.space showing Earth's radiation belts and orbits in 3D", href: "/products/radiation-space", cover: true },
 ];
 
 // The fan the five captures rest in: outer screens sit lower and lean out, the middle one
@@ -115,20 +117,23 @@ function fanStyle(i: number, count: number): CSSProperties {
  * is fixed by the grid, so they cost nothing above the fold and shift nothing when they land.
  */
 function FamilyFan() {
+  // Overlapped like a hand of cards so each screen is large enough to read in the 2x2 tile;
+  // the middle screen sits on top, the outer ones tuck behind it.
+  const mid = (apps.length - 1) / 2;
   return (
-    <div className="absolute inset-x-4 bottom-0 top-24 z-10 grid grid-cols-5 gap-2 sm:gap-4 px-1 sm:px-8 pt-4 overflow-hidden">
+    <div className="absolute inset-x-4 bottom-0 top-24 md:top-28 z-10 flex items-end justify-center px-2 sm:px-6 pt-4 overflow-hidden">
       {apps.map((app, i) => (
         <div
           key={app.slug}
-          className="family-screen relative self-end aspect-[480/935] md:aspect-auto md:self-stretch overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-lg"
-          style={fanStyle(i, apps.length)}
+          className={`family-screen relative shrink-0 w-[24%] aspect-[480/935] ${i ? "-ml-[4%]" : ""} overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-xl`}
+          style={{ ...fanStyle(i, apps.length), zIndex: 10 - Math.round(Math.abs(i - mid) * 2) }}
         >
           <Image
             src={app.screen}
             alt=""
             fill
             className="object-cover object-top"
-            sizes="(max-width: 768px) 18vw, 130px"
+            sizes="(max-width: 768px) 24vw, 240px"
           />
         </div>
       ))}
@@ -167,7 +172,9 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
             src={item.image}
             alt={item.alt}
             fill
-            className="object-contain p-2 opacity-60 transition-transform duration-1000 group-hover:scale-105"
+            className={item.cover
+              ? "object-cover transition-transform duration-1000 group-hover:scale-105"
+              : "object-contain p-2 opacity-60 transition-transform duration-1000 group-hover:scale-105"}
             sizes="(max-width: 768px) 65vw, 280px"
           />
         )}
