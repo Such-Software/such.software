@@ -59,7 +59,7 @@ export default function SuchMoonLaunchPage() {
         category: "GameApplication",
         operatingSystem: "Android, iOS, Web",
         price: "0",
-        offerUrl: "https://moonlaunch.such.software",
+        offerUrl: "https://play.moonlaunch.space",
       })} />
       <Header />
       <div id="main-content" className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20">

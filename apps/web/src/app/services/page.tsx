@@ -11,14 +11,14 @@ import { Card } from "@repo/ui/components/card";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Web, Games, Crypto & Nuclear-Science Education | Such Software",
+  title: "Commerce, Custom Apps & Crypto Payments | Such Software",
   description:
-    "Four pillars from one studio: custom e-commerce and web apps on revenue share, games and mobile apps, crypto and payments software (non-custodial), and education, from edutainment games to radiation-science and GEANT4 training. Kennett Square, PA.",
+    "Commerce and hosting on revenue share, custom web and mobile apps built accessible, and non-custodial crypto and payments integration, from a studio that ships its own products on the same stack. Kennett Square, PA.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Web, Games, Crypto & Nuclear-Science Education | Such Software",
+    title: "Commerce, Custom Apps & Crypto Payments | Such Software",
     description:
-      "Four pillars from one studio: custom e-commerce and web apps on revenue share, games and mobile apps, crypto and payments software (non-custodial), and education, from edutainment games to radiation-science and GEANT4 training.",
+      "Commerce and hosting on revenue share, custom web and mobile apps built accessible, and non-custodial crypto and payments integration, from a studio that ships its own products on the same stack.",
     type: "website",
   },
 };
@@ -37,13 +37,13 @@ export default function ServicesPage() {
             What we build
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Commerce and custom web, games and apps, crypto and payments, and
-            education from radiation science to word games. Pick a pillar to see
-            the products behind it.
+            Commerce and hosting, custom apps for web and mobile, and crypto
+            and payments integration. Each one is backed by products we run
+            ourselves.
           </p>
         </div>
 
-        {/* The four pillars, each its own page */}
+        {/* The pillars, each its own page */}
         <ScrollReveal className="mb-20">
           <PillarCards />
         </ScrollReveal>
@@ -64,7 +64,7 @@ export default function ServicesPage() {
               { n: "03", t: "Run it together", b: "Most projects continue as a partnership: we operate and improve it, and earn a share once you're live." },
             ].map((s) => (
               <Card key={s.n} className="glass-card h-full !p-7 hover:border-emerald-500/30 transition-colors">
-                <div className="text-2xl font-bold text-emerald-500/80 mb-3 font-mono">{s.n}</div>
+                <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mb-3 font-mono">{s.n}</div>
                 <h3 className="text-lg font-bold mb-2">{s.t}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{s.b}</p>
               </Card>

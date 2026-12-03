@@ -44,8 +44,14 @@ export function Header({ floating = false, visible = true }: { floating?: boolea
               Apps
             </Link>
             <Link
+              href="/crypto"
+              className={pathname.startsWith("/crypto") ? "text-primary" : "hover:text-primary transition-colors"}
+            >
+              Crypto
+            </Link>
+            <Link
               href="/services"
-              className={pathname === "/services" ? "text-primary" : "hover:text-primary transition-colors"}
+              className={pathname.startsWith("/services") ? "text-primary" : "hover:text-primary transition-colors"}
             >
               Services
             </Link>

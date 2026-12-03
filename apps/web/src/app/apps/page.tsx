@@ -1,148 +1,122 @@
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { StoreButtons } from "@/components/store-buttons";
+import { AppButtons } from "@/components/store-buttons";
+import { apps } from "@/lib/apps";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
-  title: "Apps: Games & Tools for iOS, Android & Web | Such Software",
-  description: "Download Such Software's apps and games: Bloomword, Bauhaus Echo, Suchoice, Vegan IQ, Such Moon Launch, and more. Free on the App Store, Google Play, and the web.",
-  alternates: { canonical: "/apps" },
-  openGraph: {
-    title: "Apps: Games & Tools for iOS, Android & Web | Such Software",
-    description: "Download Such Software's apps and games: Bloomword, Bauhaus Echo, Suchoice, Vegan IQ, Such Moon Launch, and more. Free on the App Store, Google Play, and the web.",
-    type: "website",
-    images: [{ url: "/images/branding/OG_banner_v2_light.png", width: 1200, height: 630, alt: "Such Software" }],
-  },
+  ...pageMetadata({
+    title: "Apps & Games: Play in Your Browser | Such Software",
+    description:
+      "Five apps and games from Such Software: Bauhaus Echo, Bloomword, Such Moon Launch, SuChoice, and Vegan IQ. Play free in your browser, or get them on the App Store and Google Play. One account, and a shop for each.",
+    path: "/apps",
+  }),
 };
 
-const apps = [
+// The shared platform, in the words a player would use. Each claim is one the apps' own
+// shops make today; keep it that way when editing.
+const shared = [
   {
-    name: "Hash Bags",
-    tagline: "Non-custodial multi-chain wallet. Wownero-first.",
-    icon: "/images/products/hash-bags.png",
-    // Draws itself on once, then settles into exactly the static icon.
-    animatedIcon: "/images/products/hash-bags-animated.svg",
-    color: "text-emerald-600 dark:text-emerald-400",
-    borderColor: "border-emerald-500/20",
-    href: "/products/hash-bags",
-    links: [
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.suchsoftware.hashwallet" },
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/hash-bags/id6770757859" },
-    ],
+    title: "Play in your browser",
+    body: "Every game here runs on the web. Open the link and play: nothing to install, and it is free to start.",
   },
   {
-    name: "Bloomword",
-    tagline: "Grow your vocab: a daily word game with a living 3D tree",
-    icon: "/images/products/bloomword.png",
-    color: "text-green-600 dark:text-green-400",
-    borderColor: "border-green-500/20",
-    href: "/products/bloomword",
-    links: [
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/bloomword-grow-your-vocab/id6781658542" },
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.suchsoftware.bloomword" },
-    ],
+    title: "One Such Software account",
+    body: "Sign in once with a Such Software account and it works across all five.",
   },
   {
-    name: "Vegan IQ",
-    tagline: "Plant-based trivia backed by real data",
-    icon: "/images/products/vegan-iq.png",
-    color: "text-green-600 dark:text-green-400",
-    borderColor: "border-green-500/20",
-    href: "/products/vegan-iq",
-    links: [
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/vegan-iq-plant-based-trivia/id6761139580" },
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.veganiq.vegan_iq" },
-    ],
+    title: "Buy once, keep it everywhere",
+    body: "What you buy in a game's shop belongs to your account, not to one device. Sign in somewhere else and it is there.",
   },
   {
-    name: "Bauhaus Echo",
-    tagline: "Visual memory puzzle inspired by Bauhaus design",
-    icon: "/images/products/bauhaus-echo.png",
-    color: "text-blue-600 dark:text-blue-400",
-    borderColor: "border-blue-500/20",
-    href: "/products/bauhaus-echo",
-    links: [
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/bauhaus-echo/id6759010657" },
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.suchsoftware.bauhausecho" },
-    ],
-  },
-  {
-    name: "Suchoice",
-    tagline: "Six ways to decide, from a coin flip to 3D dice",
-    icon: "/images/products/suchoice.png",
-    color: "text-pink-600 dark:text-pink-400",
-    borderColor: "border-pink-500/20",
-    href: "/products/suchoice",
-    links: [
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/suchoice/id6759626658" },
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.suchsoftware.suchoice" },
-    ],
-  },
-  {
-    name: "Such Moon Launch",
-    tagline: "Vry rocket. Much landing. Wow!",
-    icon: "/images/products/such-moon-launch.png",
-    color: "text-amber-600 dark:text-amber-400",
-    borderColor: "border-amber-500/20",
-    href: "/products/such-moon-launch",
-    links: [
-      { platform: "apple" as const, href: "https://apps.apple.com/us/app/such-moon-launch/id6767909623" },
-      { platform: "google" as const, href: "https://play.google.com/store/apps/details?id=com.suchsoftware.suchmoonlaunch" },
-    ],
+    title: "A shop for each game",
+    body: "Each game has its own shop with its upgrades and its merch: tees, mugs, totes, and stickers.",
   },
 ];
 
-// Reverse alphabetical for now. Derived rather than hand-ordered, so adding an app
-// cannot leave the page in an order someone has to remember to fix.
-const sortedApps = [...apps].sort((a, b) => b.name.localeCompare(a.name));
-
-export default function LinksPage() {
+export default function AppsPage() {
   return (
     <main className="relative min-h-screen flex flex-col items-center bg-background text-foreground">
       <Header />
-      <div id="main-content" className="z-10 w-full max-w-3xl mx-auto py-20 px-4 pb-24 md:pb-20">
-        <h1 className="text-3xl font-bold mb-2 text-center">Such Software</h1>
-        <p className="text-muted-foreground text-center mb-10">Our apps</p>
+      <div id="main-content" className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 pb-2 brand-gradient-text">Apps &amp; Games</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Five games and apps of our own. Play any of them in your browser right now, or
+            get them for iPhone, iPad, and Android.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {sortedApps.map((app, i) => (
-            <ScrollReveal key={app.name} delay={(i % 2) * 0.08}>
-              <div className={`h-full rounded-xl border ${app.borderColor} bg-card p-6`}>
-                <div className="flex items-center gap-4 mb-3">
+        <ul className="flex flex-col gap-6 mb-16">
+          {apps.map((app) => (
+            <ScrollReveal as="li" key={app.slug} className="list-none">
+              <div className={`rounded-2xl border ${app.border} bg-card p-6 flex items-center gap-6`}>
+                <div className="relative hidden sm:block w-24 shrink-0 aspect-[480/935] overflow-hidden rounded-xl border border-border/60 bg-muted">
                   <Image
-                    src={app.animatedIcon ?? app.icon}
-                    alt={`${app.name} icon`}
-                    width={56}
-                    height={56}
-                    unoptimized={!!app.animatedIcon}
-                    className="rounded-[22%]"
+                    src={app.screen}
+                    alt={app.screenAlt}
+                    fill
+                    className="object-cover object-top"
+                    sizes="96px"
                   />
-                  <div>
-                    <Link href={app.href}>
-                      <h2 className={`text-xl font-bold ${app.color} hover:underline`}>{app.name}</h2>
-                    </Link>
-                    <p className="text-sm text-muted-foreground">{app.tagline}</p>
-                  </div>
                 </div>
-                <StoreButtons links={app.links} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-4 mb-3">
+                    <Image
+                      src={app.icon}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="rounded-[22%] shrink-0"
+                    />
+                    <h2 className={`text-2xl font-bold ${app.color}`}>
+                      <Link href={`/products/${app.slug}`} className="hover:underline">
+                        {app.name}
+                      </Link>
+                    </h2>
+                  </div>
+                  <p className="text-base text-muted-foreground mb-5">{app.tagline}</p>
+                  <AppButtons slug={app.slug} compact />
+                </div>
               </div>
             </ScrollReveal>
           ))}
+        </ul>
+
+        <ScrollReveal as="section" className="mb-16">
+          <h2 className="text-2xl md:text-3xl font-bold mb-2">One account, every device</h2>
+          <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed mb-8">
+            The five share one platform, so you set things up once.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {shared.map((s) => (
+              <div key={s.title} className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-lg font-bold mb-2">{s.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed">{s.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground max-w-3xl">
+            The web versions are the newest builds. App Store and Google Play updates follow them.
+          </p>
+        </ScrollReveal>
+
+        <div className="flex justify-center mb-6 motion-reduce:hidden">
+          <img src="/images/animations/games_pulse_bare_light.svg" alt="" aria-hidden="true" width={80} height={80} loading="lazy" className="w-20 h-20 opacity-50 block dark:hidden pointer-events-none" />
+          <img src="/images/animations/games_pulse_bare.svg" alt="" aria-hidden="true" width={80} height={80} loading="lazy" className="w-20 h-20 opacity-50 hidden dark:block pointer-events-none" />
         </div>
 
-        <div className="flex justify-center mt-12 mb-6 motion-reduce:hidden">
-          <img src="/images/animations/games_pulse_bare_light.svg" alt="" aria-hidden="true" className="w-20 h-20 opacity-50 block dark:hidden pointer-events-none" />
-          <img src="/images/animations/games_pulse_bare.svg" alt="" aria-hidden="true" className="w-20 h-20 opacity-50 hidden dark:block pointer-events-none" />
-        </div>
-
-        <div className="text-center">
-          <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            such.software
+        <p className="text-center text-sm text-muted-foreground">
+          Looking for our wallets and payment tools? They live on the{" "}
+          <Link href="/crypto" className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors">
+            cryptocurrency page
           </Link>
-        </div>
+          .
+        </p>
       </div>
       <MobileNav />
     </main>

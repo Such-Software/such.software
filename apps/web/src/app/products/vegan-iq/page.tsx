@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
-import { StoreButtons } from "@/components/store-buttons";
+import { AppButtons } from "@/components/store-buttons";
 import { JsonLd, breadcrumbLd, softwareAppLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,11 +9,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Vegan IQ: Plant-Based Trivia Game | Such Software",
-  description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia for iOS and Android.",
+  description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia in your browser, on iOS and Android.",
   alternates: { canonical: "/products/vegan-iq" },
   openGraph: {
     title: "Vegan IQ: Plant-Based Trivia Game | Such Software",
-    description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia for iOS and Android.",
+    description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia in your browser, on iOS and Android.",
     type: "website",
     images: ["/images/og/vegan-iq.png"],
   },
@@ -45,9 +45,9 @@ export default function VeganIqPage() {
       <JsonLd data={softwareAppLd({
         name: "Vegan IQ",
         path: "/products/vegan-iq",
-        description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia for iOS and Android.",
+        description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Free vegan trivia in your browser, on iOS and Android.",
         category: "GameApplication",
-        operatingSystem: "Android, iOS",
+        operatingSystem: "Web, Android, iOS",
         price: "0",
       })} />
       <Header />
@@ -77,10 +77,7 @@ export default function VeganIqPage() {
         </div>
 
         <div className="mb-12">
-          <StoreButtons links={[
-            { platform: "google", href: "https://play.google.com/store/apps/details?id=com.veganiq.vegan_iq" },
-            { platform: "apple", href: "https://apps.apple.com/us/app/vegan-iq-plant-based-trivia/id6761139580" },
-          ]} />
+          <AppButtons slug="vegan-iq" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Features</h2>

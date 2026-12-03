@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
-import { StoreButtons } from "@/components/store-buttons";
+import { AppButtons } from "@/components/store-buttons";
 import { JsonLd, breadcrumbLd, softwareAppLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,11 +9,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Suchoice: AI Decision Maker & Spin Wheel | Such Software",
-  description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. The fun decision-maker app for iOS and Android.",
+  description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. Play in your browser, or get the app for iOS and Android.",
   alternates: { canonical: "/products/suchoice" },
   openGraph: {
     title: "Suchoice: AI Decision Maker & Spin Wheel | Such Software",
-    description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. The fun decision-maker app for iOS and Android.",
+    description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. Play in your browser, or get the app for iOS and Android.",
     type: "website",
     images: ["/images/og/suchoice.png"],
   },
@@ -43,9 +43,9 @@ export default function SuchoicePage() {
       <JsonLd data={softwareAppLd({
         name: "Suchoice",
         path: "/products/suchoice",
-        description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. The fun decision-maker app for iOS and Android.",
+        description: "Can't decide? Snap a photo and let AI read your options, spin the wheel, flip a coin, or roll 3D dice. Play in your browser, or get the app for iOS and Android.",
         category: "LifestyleApplication",
-        operatingSystem: "Android, iOS",
+        operatingSystem: "Web, Android, iOS",
         price: "0",
       })} />
       <Header />
@@ -63,21 +63,18 @@ export default function SuchoicePage() {
             className="rounded-[22%]"
           />
           <h1 className="text-4xl md:text-5xl font-bold text-pink-600 dark:text-pink-400">
-            Suchoice
+            SuChoice
           </h1>
         </div>
 
         <div className="prose dark:prose-invert max-w-none mb-12">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Stop overthinking every decision. Six ways to decide: snap a photo and let AI read it, spin the wheel, flip a coin, roll 3D physics dice, battle it out in a head-to-head duel, or explore your city with a random activity.
+            Stop overthinking every decision. Eight ways to decide: flip a coin, snap a menu and let AI read it, spin the wheel, scout your city for something to do, roll 3D physics dice, settle it in a head-to-head duel, run a bracket, or take a break with the time wasters.
           </p>
         </div>
 
         <div className="mb-12">
-          <StoreButtons links={[
-            { platform: "google", href: "https://play.google.com/store/apps/details?id=com.suchsoftware.suchoice" },
-            { platform: "apple", href: "https://apps.apple.com/us/app/suchoice/id6759626658" },
-          ]} />
+          <AppButtons slug="suchoice" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Features</h2>

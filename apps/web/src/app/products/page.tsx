@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Portfolio: Products & Projects | Such Software",
-    description: "Explore Such Software's products: Wownerogue Monero roguelike, Neroswap crypto aggregator, Smirk wallet, headless Webshops, our mobile games, and nuclear games in development.",
+    description: "Explore Such Software's products: headless Webshops, apps and games you can play in your browser, Smirk and Hash Bags wallets, the Neroswap aggregator, and what is in development.",
     path: "/products",
   }),
 };
@@ -48,15 +48,15 @@ const products: Product[] = [
   {
     slug: "bauhaus-echo",
     title: "Bauhaus Echo",
-    description: "Visual memory puzzle game inspired by Bauhaus design. Android, iOS, Web.",
+    description: "Visual memory puzzle game inspired by Bauhaus design. Plays in the browser, on iOS, Android, and desktop.",
     color: "blue",
     icon: "/images/products/bauhaus-echo.png",
     releaseDate: "2026-04-01",
   },
   {
     slug: "suchoice",
-    title: "Suchoice",
-    description: "Stop overthinking decisions. Snap a photo, let AI read the options, spin the wheel. Plus coin flip and adventure mode. Android and iOS.",
+    title: "SuChoice",
+    description: "Stop overthinking decisions. Snap a photo, let AI read the options, spin the wheel. Plus coin flip and adventure mode. Plays in the browser, on iOS and Android.",
     color: "pink",
     icon: "/images/products/suchoice.png",
     releaseDate: "2026-04-01",
@@ -64,7 +64,7 @@ const products: Product[] = [
   {
     slug: "vegan-iq",
     title: "Vegan IQ",
-    description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Android and iOS.",
+    description: "Test your plant-based knowledge with 1,000+ trivia questions across 8 categories, plus a daily challenge and weekly quiz. Plays in the browser, on iOS and Android.",
     color: "green",
     icon: "/images/products/vegan-iq.png",
     releaseDate: "2026-04-01",
@@ -131,7 +131,7 @@ const products: Product[] = [
   {
     slug: "bloomword",
     title: "Bloomword",
-    description: "A daily word game where everyone gets the same letters and races the sunset; every word you find grows a biome-specific, living 3D typographic tree. Build streaks, collect biomes, and share your bloom. Free on iOS and Android; learn more at bloomword.earth.",
+    description: "A daily word game where everyone gets the same letters and races the sunset; every word you find grows a biome-specific, living 3D typographic tree. Build streaks, collect biomes, and share your bloom. Free in the browser, on iOS, Android, and desktop.",
     color: "green",
     icon: "/images/products/bloomword.png",
     releaseDate: "2026-07-06",
@@ -166,7 +166,7 @@ export default function ProductsPage() {
             Portfolio
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Products &amp; projects: from commerce backends to consumer games, plus three nuclear-physics games in development.
+            Products &amp; projects: commerce platforms, apps and games, wallets and crypto tools, and what is in development.
           </p>
         </div>
 

@@ -1,6 +1,11 @@
 // Single source of truth for the Services pillars + the real products behind each.
 // Consumed by the /services hub, the /services/[pillar] subpages, the home "What We Do"
-// preview, and the sitemap, so the four pillars can never drift between those surfaces.
+// preview, the /crypto page and the sitemap, so the pillars can never drift between those
+// surfaces.
+//
+// Three pillars are the client work: commerce, custom apps, and crypto & payments. Education
+// is real and stays on the site, but it is a specialty beside the studio's main work, so it is
+// marked `secondary` and every surface lists it after the three.
 
 export type Pillar = {
   slug: "commerce" | "games" | "crypto" | "education";
@@ -13,6 +18,10 @@ export type Pillar = {
   metaDescription: string;
   // One line for the hub card, tighter than the lead.
   card: string;
+  /** A pillar with a page of its own outside /services/<slug>. Cards link here instead. */
+  href?: string;
+  /** A specialty beside the main client work: listed after the primary pillars, never among them. */
+  secondary?: boolean;
 };
 
 export const pillars: Pillar[] = [
@@ -29,14 +38,14 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "games",
-    label: "Games & Apps",
+    label: "Custom Apps",
     accent: "purple",
-    title: "Games & apps",
-    lead: "We do not just consult on software, we ship it. A growing catalog of games and mobile apps built in-house across iOS, Android, web, and desktop, on Godot and Next.js.",
-    card: "A growing catalog of games and mobile apps we build and ship in-house.",
-    metaTitle: "Games & Mobile App Development | Such Software",
+    title: "Custom app development",
+    lead: "Web and mobile apps built to spec, with accessibility engineered in from the first commit: semantic markup, keyboard paths, and automated audits against WCAG 2.2 AA. We ship our own catalog on the same stack, so what we build for you runs on tooling we use every day. Five of our apps run in the browser, on iOS, and on Android, behind one shared account.",
+    card: "Web and mobile apps built to spec, accessible by construction. We ship our own on the same stack.",
+    metaTitle: "Custom Web & Mobile App Development, Accessible by Design | Such Software",
     metaDescription:
-      "A studio that ships its own titles: games and cross-platform mobile apps built in-house on Godot and Next.js for iOS, Android, web, and desktop. Kennett Square, PA.",
+      "Custom web and mobile app development from a studio that ships its own: cross-platform apps for the browser, iOS, and Android on Godot, Flutter, and Next.js, engineered to WCAG 2.2 AA. Kennett Square, PA.",
   },
   {
     slug: "crypto",
@@ -45,6 +54,7 @@ export const pillars: Pillar[] = [
     title: "Crypto & payments",
     lead: "Software and integration for payments and cryptocurrency. The client, a licensed processor, or the user's own wallet holds the funds; we build the system around it and never take custody.",
     card: "Payments and cryptocurrency integration. We never take custody of funds.",
+    href: "/crypto",
     metaTitle: "Crypto & Payments Integration Software (Non-Custodial) | Such Software",
     metaDescription:
       "Non-custodial payments and cryptocurrency software: Stripe and multi-processor integration, Monero and on-chain checkout, in production since 2014. The processor or wallet holds the funds. Kennett Square, PA.",
@@ -53,6 +63,7 @@ export const pillars: Pillar[] = [
     slug: "education",
     label: "Education & Science",
     accent: "amber",
+    secondary: true,
     title: "Education & science",
     lead: "Education and edutainment: learning-through-play games that make real subjects stick, from math and vocabulary to nutrition and cyber-safety, plus teaching, training, and speaking for schools, teams, and conferences. Our deep specialty is radiation science, PhD-led from years at a national lab: Monte Carlo methods with GEANT4, shielding, and detector physics. We publish our methods open-source.",
     card: "Edutainment games and teaching that make real subjects stick, with a PhD specialty in radiation science.",
@@ -65,6 +76,17 @@ export const pillars: Pillar[] = [
 export function pillarBySlug(slug: string): Pillar | undefined {
   return pillars.find((p) => p.slug === slug);
 }
+
+/** Where a pillar's card leads: its own page when it has one, its /services subpage otherwise. */
+export function pillarHref(p: Pillar): string {
+  return p.href ?? `/services/${p.slug}`;
+}
+
+/** The client work, in the order every surface lists it. */
+export const primaryPillars = pillars.filter((p) => !p.secondary);
+export const secondaryPillars = pillars.filter((p) => p.secondary);
+/** The pillars rendered at /services/<slug>. A pillar with its own `href` is not one of them. */
+export const subpagePillars = pillars.filter((p) => !p.href);
 
 // ---- Proof items (real products behind each pillar) ---------------------
 
@@ -84,23 +106,12 @@ const commerceProof: Proof[] = [
 ];
 
 const gamesProof: Proof[] = [
-  { title: "Suchoice", blurb: "Stop overthinking decisions: snap a photo, let AI read the options, spin the wheel. iOS and Android.", img: "/images/products/suchoice.png", href: "/products/suchoice", tag: "Live" },
-  { title: "Vegan IQ", blurb: "1,000+ plant-based trivia questions across 8 categories, with a daily challenge and weekly quiz. iOS and Android.", img: "/images/products/vegan-iq.png", href: "/products/vegan-iq", tag: "Live" },
-  { title: "Bloomword", blurb: "A daily word game where every word you find grows a living 3D typographic tree. Free on iOS and Android; learn more at bloomword.earth.", img: "/images/products/bloomword.png", href: "/products/bloomword", tag: "Live" },
-  { title: "Bauhaus Echo", blurb: "A visual memory puzzle game inspired by Bauhaus design. Android, iOS, and web.", img: "/images/products/bauhaus-echo.png", href: "/products/bauhaus-echo", tag: "Live" },
-  { title: "Such Moon Launch", blurb: "Vry rocket, much landing, wow: a Wownero-themed pixel rocket arcade with 11 levels and tilt-to-steer. Everywhere.", img: "/images/products/such-moon-launch.png", href: "/products/such-moon-launch", tag: "Live" },
-  // Cross-listed from Education & Science: they're science/math games we build + ship in-house.
-  { title: "Barns & Neutrons", blurb: "Our premiere game: a cozy exploration-puzzle across the real Chart of Nuclides, built in Godot. Capture neutrons, coax decays, and light up the chart.", img: "/images/products/barns-and-neutrons.svg", href: "/products/barns-and-neutrons", tag: "Coming soon" },
-  { title: "Numchangers", blurb: "A kids math game (ages 5-8) where numbers morph into dots, shapes, and 3D characters, so arithmetic becomes a visible action instead of a quiz. Godot, mobile-first.", tag: "Early" },
-];
-
-const cryptoProof: Proof[] = [
-  { title: "Payments consulting", blurb: "Stripe and multi-processor integrations, reconciliation tooling, Monero and on-chain integration. The processor or wallet moves the money; we wire it in.", tag: "Service" },
-  // Cross-listed from Commerce & Web: it's fundamentally a crypto payment integration.
-  { title: "Grin BTCPay plugin", blurb: "An open-source BTCPay Server plugin we built to accept Grin (Mimblewimble) payments, private and scalable, including auto-Tor invoice exchange.", tag: "Open source" },
-  { title: "Smirk Wallet", blurb: "A non-custodial multi-asset browser wallet: send, receive, and tip by username on Telegram and Discord. BTC, LTC, XMR, WOW, GRIN.", img: "/images/products/smirk-wallet.png", href: "/products/smirk-wallet", tag: "Live" },
-  { title: "Hash Bags", blurb: "A mobile multi-chain wallet forked from Cake Wallet, tuned for the privacy-coin ecosystem.", tag: "Beta" },
-  { title: "Evaluetron", blurb: "Pay-for-compute done right: an append-only credit ledger, a job queue, and an evaluator that lets on-demand work preempt opportunistic work. Customers can never self-credit.", tag: "Building" },
+  { title: "SuChoice", blurb: "A decision arcade: flip a coin, spin a wheel, roll real dice, or snap a menu and let it pick. Plays in the browser, on iOS and Android.", img: "/images/products/suchoice.png", href: "/products/suchoice", tag: "Live" },
+  { title: "Vegan IQ", blurb: "1,000+ sourced plant-based trivia questions across 8 categories, with a daily challenge. Plays in the browser, on iOS and Android.", img: "/images/products/vegan-iq.png", href: "/products/vegan-iq", tag: "Live" },
+  { title: "Bloomword", blurb: "A daily word game where every word you find grows a living 3D typographic tree. Plays in the browser, on iOS, Android, and desktop.", img: "/images/products/bloomword.png", href: "/products/bloomword", tag: "Live" },
+  { title: "Bauhaus Echo", blurb: "A visual memory puzzle game inspired by Bauhaus design. Plays in the browser, on iOS, Android, and desktop.", img: "/images/products/bauhaus-echo.png", href: "/products/bauhaus-echo", tag: "Live" },
+  { title: "Such Moon Launch", blurb: "A pixel rocket-landing arcade with 11 levels and tilt-to-steer. Plays in the browser, on iOS and Android.", img: "/images/products/such-moon-launch.png", href: "/products/such-moon-launch", tag: "Live" },
+  { title: "Custom builds", blurb: "Real-time web apps, multiplayer experiences, and live dashboards on Next.js, Socket.io, and WebRTC.", img: "/images/products/custom-websites.svg", href: "/products/custom-websites", tag: "Live" },
 ];
 
 // Barns/nuclear/Numchangers are the science + math anchors; Zero-Day Defender, Bloomword, and
@@ -111,14 +122,13 @@ const educationProof: Proof[] = [
   { title: "Nuclear consulting & training", blurb: "PhD-led radiation-science teaching: Monte Carlo methods with GEANT4, shielding and dose fundamentals, detector physics, and open-source labs.", href: "https://jwinterm.github.io/geant4-radiation-labs/", tag: "Service" },
   { title: "Numchangers", blurb: "A kids math game (ages 5-8) where numbers morph into dots, shapes, and 3D characters, so arithmetic becomes a visible action instead of a quiz. Godot, mobile-first.", tag: "Early" },
   { title: "Zero-Day Defender", blurb: "A cybersecurity edutainment game: learn how real attacks and defenses work by playing through them, from phishing and passwords to zero-days.", tag: "Coming soon" },
-  { title: "Bloomword", blurb: "Vocabulary as play: a daily word game where every word you find grows a living 3D typographic tree. Free on iOS and Android; learn more at bloomword.earth.", img: "/images/products/bloomword.png", href: "/products/bloomword", tag: "Live" },
-  { title: "Vegan IQ", blurb: "Nutrition and food knowledge as a daily habit: 1,000+ plant-based trivia questions across 8 categories, with a daily challenge and weekly quiz. iOS and Android.", img: "/images/products/vegan-iq.png", href: "/products/vegan-iq", tag: "Live" },
+  { title: "Bloomword", blurb: "Vocabulary as play: a daily word game where every word you find grows a living 3D typographic tree. Free in the browser, on iOS and Android.", img: "/images/products/bloomword.png", href: "/products/bloomword", tag: "Live" },
+  { title: "Vegan IQ", blurb: "Nutrition and food knowledge as a daily habit: 1,000+ plant-based trivia questions across 8 categories, with a daily challenge and weekly quiz. Free in the browser, on iOS and Android.", img: "/images/products/vegan-iq.png", href: "/products/vegan-iq", tag: "Live" },
 ];
 
 export function proofFor(slug: string): Proof[] {
   if (slug === "commerce") return commerceProof;
   if (slug === "games") return gamesProof;
-  if (slug === "crypto") return cryptoProof;
   return educationProof;
 }
 
@@ -127,10 +137,11 @@ export function proofFor(slug: string): Proof[] {
 export type Faq = { q: string; a: string; pillars: Pillar["slug"][] };
 
 export const faqs: Faq[] = [
-  { q: "What does Such Software build?", a: "Four things, from one small team: custom e-commerce and web apps on revenue share, games and mobile apps we ship ourselves, cryptocurrency and payments software (integration only, never custody), and education, from edutainment games to PhD-led radiation-science training. The pillars below break each down with the products behind them.", pillars: ["commerce", "games", "crypto", "education"] },
+  { q: "What does Such Software build?", a: "Three things: commerce and hosting on revenue share, custom web and mobile apps with accessibility engineered in, and cryptocurrency and payments integration (software only, never custody). We ship our own apps and wallets on the same stack. Our founder also teaches radiation science, which has its own page.", pillars: ["commerce", "games", "crypto", "education"] },
   { q: "Do you take revenue-share work?", a: "Yes. For a limited number of partners we build and operate products (such as webshops) for a share of revenue instead of a large upfront fee, so our incentives line up with yours.", pillars: ["commerce"] },
   { q: "Do you build for accessibility?", a: "Yes. We engineer front-ends to meet WCAG 2.2 AA and audit against it, alongside Core Web Vitals, as part of every project.", pillars: ["commerce", "games"] },
   { q: "Do you offer nuclear and radiation education?", a: "Yes. Our founder holds a PhD in radiation-detector materials and spent six years at Lawrence Livermore National Laboratory, plus shielding and spent-fuel work at Holtec. We teach radiation-science fundamentals and Monte Carlo methods, run GEANT4 training, and speak on these topics. Our GEANT4 radiation labs are published open-source (MIT / CC-BY). This is education and published methods.", pillars: ["education"] },
+  { q: "Do you ever hold customer funds?", a: "No. The client, a licensed processor, or the user's own wallet holds the funds. We build and integrate the software around it and never take custody.", pillars: ["crypto"] },
   { q: "Where are you based?", a: "We are a software studio in Kennett Square, Pennsylvania, working with clients remotely across the US and beyond.", pillars: ["commerce", "games", "crypto", "education"] },
   { q: "How does a project start?", a: "Reach out through the contact form with what you need. We scope it, propose an approach, and from there it can run as a fixed project or a performance-based revenue-share partnership.", pillars: ["commerce", "crypto"] },
 ];
@@ -144,10 +155,10 @@ export const borderL: Record<string, string> = {
   amber: "border-l-amber-500",
 };
 export const chipAccent: Record<string, string> = {
-  blue: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
-  purple: "bg-purple-500/15 text-purple-700 dark:text-purple-300",
-  cyan: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
-  amber: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  blue: "bg-blue-500/15 text-blue-800 dark:text-blue-300",
+  purple: "bg-purple-500/15 text-purple-800 dark:text-purple-300",
+  cyan: "bg-cyan-500/15 text-cyan-800 dark:text-cyan-300",
+  amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
 };
 export const hoverBorder: Record<string, string> = {
   blue: "hover:border-blue-500/30",
@@ -156,12 +167,12 @@ export const hoverBorder: Record<string, string> = {
   amber: "hover:border-amber-500/30",
 };
 export const tagStyle: Record<string, string> = {
-  Flagship: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  Live: "bg-green-500/15 text-green-700 dark:text-green-300",
-  Service: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  "Open source": "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
-  Beta: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  Building: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  Early: "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300",
-  "Coming soon": "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300",
+  Flagship: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300",
+  Live: "bg-green-500/15 text-green-800 dark:text-green-300",
+  Service: "bg-sky-500/15 text-sky-800 dark:text-sky-300",
+  "Open source": "bg-indigo-500/15 text-indigo-800 dark:text-indigo-300",
+  Beta: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  Building: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  Early: "bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-300",
+  "Coming soon": "bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-300",
 };

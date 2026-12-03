@@ -4,7 +4,7 @@ import { Card } from "@repo/ui/components/card";
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/json-ld";
-import { StoreButtons } from "@/components/store-buttons";
+import { AppButtons } from "@/components/store-buttons";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Bloomword: Daily Word Game with a Living Tree | Such Software",
     description:
-      "Bloomword is a daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Five biomes, streaks, and a bloom to share. Free on iOS and Android.",
+      "Bloomword is a daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Five biomes, streaks, and a bloom to share. Play free in your browser, on iOS, Android, and desktop.",
     path: "/products/bloomword",
     socialTitle: "Bloomword: Find the Day's Words, Grow a Living Tree",
     socialDescription:
-      "A daily word game where every word you find grows a biome-specific, living 3D typographic tree. Free on iOS and Android from Such Software.",
+      "A daily word game where every word you find grows a biome-specific, living 3D typographic tree. Play free in your browser, or on iOS and Android.",
   }),
   keywords: [
     "daily word game",
@@ -44,11 +44,11 @@ const faqs = [
   },
   {
     q: "Is it free?",
-    a: "Yes, free to play, supported by light ads and optional in-app purchases. A privacy-conscious build is a priority.",
+    a: "Yes, free to play, with no forced ads. Premium is an optional purchase that unlocks unlimited practice and every biome. It never buys a higher score.",
   },
   {
     q: "What platforms is it on?",
-    a: "Built in Godot for iOS and Android, and those are the only places you can play it. Download it free on the App Store or Google Play; learn more at bloomword.earth.",
+    a: "Bloomword plays in your browser at play.bloomword.earth, with nothing to install. It is also on the App Store and Google Play, and bloomword.earth has downloads for Windows, macOS, and Linux.",
   },
 ];
 
@@ -61,7 +61,7 @@ const jsonLd = {
     "A daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Five biomes, streaks, and a bloom to share.",
   applicationCategory: "Game",
   genre: ["Word", "Puzzle", "Casual"],
-  gamePlatform: ["iOS", "Android"],
+  gamePlatform: ["Web browser", "iOS", "Android", "Windows", "macOS", "Linux"],
   author: { "@type": "Organization", name: "Such Software" },
   publisher: { "@type": "Organization", name: "Such Software" },
 };
@@ -88,8 +88,8 @@ const features = [
     body: "A shared daily seed and Nakama-backed leaderboards mean you can compare with friends or the whole world on the exact same board.",
   },
   {
-    title: "Free and privacy-conscious",
-    body: "Free to play with light ads and optional purchases, built to respect your data.",
+    title: "Free to play",
+    body: "Free to play with no forced ads. Premium is optional and never buys a higher score.",
   },
 ];
 
@@ -129,10 +129,10 @@ export default function BloomwordPage() {
             className="rounded-[22%]"
           />
           <div>
-            <span className="inline-flex items-center rounded-full bg-green-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-green-600 dark:text-green-400 mb-1">
+            <span className="inline-flex items-center rounded-full bg-green-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-green-800 dark:text-green-400 mb-1">
               Now Live
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400 leading-none">
+            <h1 className="text-4xl md:text-5xl font-bold text-green-700 dark:text-green-400 leading-none">
               Bloomword
             </h1>
           </div>
@@ -147,13 +147,13 @@ export default function BloomwordPage() {
             Everyone gets the same letters each day and races the sunset to find
             words, and every word you find sprouts new growth on a living 3D
             typographic tree. Keep your streak, collect the biomes, and share
-            the bloom you grew today. It is free on iOS and Android. Learn more
-            at{" "}
+            the bloom you grew today. It is free to play in your browser, on
+            iOS and Android, and on desktop. Learn more at{" "}
             <a
               href="https://bloomword.earth"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-600 dark:text-green-400 hover:underline"
+              className="text-green-700 dark:text-green-400 hover:underline"
             >
               bloomword.earth
             </a>
@@ -162,18 +162,7 @@ export default function BloomwordPage() {
         </div>
 
         <div className="mb-12">
-          <StoreButtons
-            links={[
-              {
-                platform: "apple",
-                href: "https://apps.apple.com/us/app/bloomword-grow-your-vocab/id6781658542",
-              },
-              {
-                platform: "google",
-                href: "https://play.google.com/store/apps/details?id=com.suchsoftware.bloomword",
-              },
-            ]}
-          />
+          <AppButtons slug="bloomword" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>
@@ -191,7 +180,7 @@ export default function BloomwordPage() {
           <ul className="space-y-2 text-muted-foreground">
             <li>
               <strong>Engine:</strong> Godot 4 with a Rust GDExtension, one
-              codebase for iOS and Android.
+              codebase for the web, iOS, Android, and desktop.
             </li>
             <li>
               <strong>The tree:</strong> a custom typograph-engine renders words
@@ -202,8 +191,8 @@ export default function BloomwordPage() {
               Nakama-backed, server-replayed leaderboards.
             </li>
             <li>
-              <strong>Free to play:</strong> light ads and optional in-app
-              purchases, built privacy-first.
+              <strong>Free to play:</strong> no forced ads, with an optional
+              Premium purchase that follows your account.
             </li>
           </ul>
         </div>
@@ -212,7 +201,7 @@ export default function BloomwordPage() {
         <div className="space-y-6 mb-12">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h3 className="font-bold mb-1 text-green-600 dark:text-green-400">
+              <h3 className="font-bold mb-1 text-green-700 dark:text-green-400">
                 {f.q}
               </h3>
               <p className="text-muted-foreground">{f.a}</p>

@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
-import { StoreButtons } from "@/components/store-buttons";
+import { BauhausEchoStoreButtons } from "@/components/store-buttons";
 import { JsonLd, breadcrumbLd, softwareAppLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,16 +75,7 @@ export default function BauhausEchoPage() {
         </div>
 
         <div className="mb-12">
-          <StoreButtons
-            links={[
-              { platform: "apple", href: "https://apps.apple.com/us/app/bauhaus-echo/id6759010657" },
-              { platform: "google", href: "https://play.google.com/store/apps/details?id=com.suchsoftware.bauhausecho" },
-            ]}
-            extraLinks={[
-              { href: "https://bauhaus.such.software", label: "Play on Web" },
-              { href: "https://suchsoftware.itch.io/bauhaus-echo", label: "itch.io: $2" },
-            ]}
-          />
+          <BauhausEchoStoreButtons />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">How It Works</h2>

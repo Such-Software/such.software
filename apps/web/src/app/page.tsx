@@ -25,16 +25,18 @@ export default function Home() {
         />
         <h1
           id="hero-title"
-          className="hero-title text-4xl sm:text-5xl md:text-7xl font-bold mb-6 pb-2"
-          style={{ maxWidth: "min(calc(90vw - 120px), 100%)" }}
+          className="hero-title text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl md:text-7xl font-bold mb-6 pb-2"
         >
-          <span className="block">Precision Engineering</span>
+          {/* The space between the two lines is real text: without it, anything that reads
+              the heading as a string (search snippets, link previews, screen-reader
+              virtual buffers) gets "Engineeringfor". The block spans keep the visual break. */}
+          <span className="block">Precision Engineering</span>{" "}
           <span className="block">for Everyone</span>
         </h1>
         <p className="max-w-2xl text-xl text-muted-foreground mb-8">
           Custom e-commerce, apps, games, and cryptocurrency tools, built in Kennett Square,
           PA. Web services can be provided on revenue share: we build, host and run it, and
-          earn a share once you are live. Plus a shelf of mobile apps &amp; games of our own.
+          earn a share once you are live. Plus a shelf of apps &amp; games of our own you can play anywhere.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-14">
@@ -48,7 +50,7 @@ export default function Home() {
 
         {/* Show, don't tell: the bento leads directly under the hero (the Selected Works
             header card was dropped to pull the work up higher). */}
-        <ScrollReveal className="w-full max-w-6xl mx-auto mb-16 px-4">
+        <ScrollReveal as="section" className="w-full max-w-6xl mx-auto mb-16 px-4">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-6">Selected Works</h2>
           <PortfolioGrid />
         </ScrollReveal>

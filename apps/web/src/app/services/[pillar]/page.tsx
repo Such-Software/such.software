@@ -10,21 +10,22 @@ import { ProofCard } from "@/components/services/proof-card";
 import { PillarCards } from "@/components/services/pillar-cards";
 import { ServicesCta } from "@/components/services/services-cta";
 import { EducationCredentials } from "@/components/services/education-credentials";
-import { pillars, pillarBySlug, proofFor, faqs, borderL } from "@/lib/services";
+import { subpagePillars, pillarBySlug, proofFor, faqs, borderL } from "@/lib/services";
 
 type Props = { params: Promise<{ pillar: string }> };
 
-// Prebuild the four pillar pages at build time (static); anything else is a static 404
-// rather than an on-demand render.
+// Prebuild the pillar pages at build time (static); anything else is a static 404 rather
+// than an on-demand render. A pillar with a page of its own (crypto, at /crypto) is not
+// built here: next.config.js redirects its old /services address.
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return pillars.map((p) => ({ pillar: p.slug }));
+  return subpagePillars.map((p) => ({ pillar: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pillar: slug } = await params;
   const pillar = pillarBySlug(slug);
-  if (!pillar) return {};
+  if (!pillar || pillar.href) return {};
   return {
     title: pillar.metaTitle,
     description: pillar.metaDescription,
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PillarPage({ params }: Props) {
   const { pillar: slug } = await params;
   const pillar = pillarBySlug(slug);
-  if (!pillar) notFound();
+  if (!pillar || pillar.href) notFound();
 
   const proof = proofFor(pillar.slug);
   const pillarFaqs = faqs.filter((f) => f.pillars.includes(pillar.slug));
@@ -97,9 +98,9 @@ export default async function PillarPage({ params }: Props) {
           </ScrollReveal>
         )}
 
-        {/* Explore the other pillars */}
+        {/* Explore the rest */}
         <ScrollReveal className="mb-20">
-          <PillarCards exclude={pillar.slug} heading="The other pillars" />
+          <PillarCards exclude={pillar.slug} heading="More of what we build" />
         </ScrollReveal>
 
         {/* CTA */}

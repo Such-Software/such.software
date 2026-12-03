@@ -209,7 +209,7 @@
   }
 
   .prose a {
-    @apply text-emerald-600 dark:text-emerald-400 underline underline-offset-2 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors;
+    @apply text-emerald-700 dark:text-emerald-400 underline underline-offset-2 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors;
   }
 
   .prose strong {
@@ -306,6 +306,12 @@
   color: transparent;
   animation: hero-sheen 18s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
+/* Room for the floating hero ornaments from 480px up; below that the title takes the full
+   width so "Engineering" fits on a 320px phone instead of clipping. */
+.hero-title { max-width: 100%; }
+@media (min-width: 480px) {
+  .hero-title { max-width: min(calc(90vw - 120px), 100%); }
+}
 .dark .hero-title {
   background-image: linear-gradient(110deg, var(--sg-glyph-s-dark) 0%, var(--sg-glyph-u-dark) 30%, var(--sg-glyph-c-dark) 55%, var(--sg-glyph-h-dark) 80%, var(--sg-glyph-s-dark) 100%);
 }
@@ -369,6 +375,59 @@ html[data-splash="skip"] #splash-overlay {
 .dark .splash-burst-h { background: radial-gradient(circle, rgb(58 212 198 / 0.55), transparent 70%); }
 @media (prefers-reduced-motion: reduce) {
   .splash-burst-blob { display: none; }
+}
+
+/* ---- Bento motion -------------------------------------------------------------------
+   Two pieces, both decorative and both gated on (prefers-reduced-motion: no-preference),
+   so a visitor who asked for less motion gets the tiles exactly as they rest.
+
+   1. The pulse ring: a light that travels the hovered or focused tile's edge once per
+      --sg-dur-pulse, the same period as the generated pulse marks, so the tiles keep time
+      with the brand's own animation instead of inventing a tempo. It animates a registered
+      custom property; a browser without @property shows a still arc, which is fine.
+   2. The family fan: the five app captures rest fanned and level out in sequence. */
+@property --bento-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes bento-pulse { to { --bento-angle: 360deg; } }
+.bento-pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--bento-angle), transparent 0deg 240deg, var(--tile-accent, hsl(var(--primary))) 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.family-screen {
+  transform: translateY(var(--rest-y, 0)) rotate(var(--rest-r, 0deg));
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento-item:hover .bento-pulse,
+  .bento-item:focus-visible .bento-pulse {
+    opacity: 1;
+    animation: bento-pulse var(--sg-dur-pulse, 3000ms) var(--sg-motion-pulse-curve, linear) infinite;
+  }
+  .family-screen {
+    transition: transform var(--sg-dur-grow, 520ms) var(--sg-motion-grow-curve, ease-out);
+    transition-delay: calc(var(--i, 0) * 45ms);
+  }
+  .bento-item:hover .family-screen,
+  .bento-item:focus-visible .family-screen {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento-pulse { display: none; }
 }
 
 /* @tailwindcss/typography wraps every inline <code> in literal backtick characters via
