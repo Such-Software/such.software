@@ -385,7 +385,7 @@ html[data-splash="skip"] #splash-overlay {
       --sg-dur-pulse, the same period as the generated pulse marks, so the tiles keep time
       with the brand's own animation instead of inventing a tempo. It animates a registered
       custom property; a browser without @property shows a still arc, which is fine.
-   2. The family fan: the five app captures rest fanned and level out in sequence. */
+   2. The family carousel: Bloomword leads, and on hover each app rotates to the front. */
 @property --bento-angle {
   syntax: "<angle>";
   inherits: false;
@@ -408,18 +408,31 @@ html[data-splash="skip"] #splash-overlay {
   transition: opacity 300ms ease;
 }
 .family-fan { container-type: size; }
-/* Screen width: 46% of the fan's height (90% height at the 480x935 capture aspect), but never
-   more than a third of its width. Overlap: the five span the width exactly, step - width. */
-.family-screen {
-  --w: min(46cqh, 34cqw);
-  width: var(--w);
+/* The family carousel (family-fan.tsx). The front screen is 97% of the fan's height at the
+   480x935 capture aspect, capped at 42% of its width; the others step back by --depth:
+   smaller, lower, leaning out, shaded. The x step shrinks with depth (26cqw, then 40cqw)
+   so the outer pair still shows a strip at the edges. */
+.family-card {
+  width: min(calc(97cqh * 480 / 935), 42cqw);
   aspect-ratio: 480 / 935;
-  margin-left: min(0px, calc(25cqw - 1.25 * var(--w)));
-}
-.family-screen:first-child { margin-left: 0; }
-.family-screen {
-  transform: translateY(var(--rest-y, 0)) rotate(var(--rest-r, 0deg));
   transform-origin: 50% 100%;
+  transform:
+    translateX(-50%)
+    translateX(calc(var(--slot) * (32cqw - var(--depth) * 6cqw)))
+    translateY(calc(var(--depth) * 10px))
+    rotate(calc(var(--slot) * 3deg))
+    scale(calc(1 - var(--depth) * 0.14));
+}
+/* A phone-width tile is narrow and short: let the front screen take more of the width. */
+@container (max-width: 520px) {
+  .family-card { width: min(calc(97cqh * 480 / 935), 62cqw); }
+}
+.family-shade {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--background));
+  opacity: calc(var(--depth) * 0.22);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .bento-item:hover .bento-pulse,
@@ -427,13 +440,11 @@ html[data-splash="skip"] #splash-overlay {
     opacity: 1;
     animation: bento-pulse var(--sg-dur-pulse, 3000ms) var(--sg-motion-pulse-curve, linear) infinite;
   }
-  .family-screen {
-    transition: transform var(--sg-dur-grow, 520ms) var(--sg-motion-grow-curve, ease-out);
-    transition-delay: calc(var(--i, 0) * 45ms);
+  .family-card {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .bento-item:hover .family-screen,
-  .bento-item:focus-visible .family-screen {
-    transform: translateY(0) rotate(0deg);
+  .family-shade {
+    transition: opacity 700ms ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
