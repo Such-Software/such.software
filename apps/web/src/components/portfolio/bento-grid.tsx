@@ -76,14 +76,12 @@ type Item = {
    * each as a capture of its live web build. `image` and `alt` are unused for this tile.
    */
   family?: boolean;
-  /** Full-bleed capture (object-cover, full opacity) instead of a contained icon. */
-  cover?: boolean;
 };
 
 // Five tiles over a 3x3 grid: the app family is the 2x2 feature, Vegan IQ (the showcase app)
-// and Smirk stack to its right, then Webshops (its square reel fits a 1x1 exactly) and
-// radiation.space (2x1, a capture of the live site) close the bottom row. Auto-placement
-// fills exactly: (r1-2,c1-2) / (r1,c3) / (r2,c3) / (r3,c1) / (r3,c2-3).
+// and Smirk stack to its right, then Webshops (2x1) and radiation.space (a loop recorded
+// from the live site) close the bottom row. Auto-placement fills exactly:
+// (r1-2,c1-2) / (r1,c3) / (r2,c3) / (r3,c1-2) / (r3,c3).
 // Videos play on hover/focus on desktop and while on screen on no-hover (touch) devices.
 const items: Item[] = [
   // The five apps as one family. The tagline names them, so the captures are decorative to a
@@ -95,8 +93,10 @@ const items: Item[] = [
   // 3D smirk coin (our engine + sg_outline inset ink): rests smirk-up, hover tosses it with a
   // decelerating end-over-end tumble (the suchoice coin-flip feel), lands $-up, half-flips home.
   { name: "Smirk Wallet", tagline: "Non-custodial browser wallet with social tipping.", color: "amber", span: 1, image: "/images/products/smirk-wallet.png", alt: "Smirk Wallet browser extension", href: "https://smirk.cash", external: true, vignette: { webm: "/showcase/vignettes/smirk.webm", poster: "/showcase/vignettes/smirk.png" } },
-  { name: "Webshops", tagline: "Custom storefronts we build and host on our own platform.", color: "emerald", span: 1, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
-  { name: "radiation.space", tagline: "The space radiation environment in 3D, free in the browser.", color: "blue", span: 2, image: "/showcase/captures/radiation-space.webp", alt: "radiation.space showing Earth's radiation belts and orbits in 3D", href: "/products/radiation-space", cover: true },
+  { name: "Webshops", tagline: "Custom storefronts we build and host on our own platform.", color: "emerald", span: 2, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
+  // Recorded from the live site's own renderer: the camera sways around Earth through the
+  // radiation belts and back (a sine, so frame 119 meets frame 1 with no seam).
+  { name: "radiation.space", tagline: "The space radiation environment in 3D, free in the browser.", color: "blue", span: 1, image: "/showcase/reels/radiation-space.jpg", alt: "Earth and its radiation belts in 3D on radiation.space", href: "/products/radiation-space", vignette: { webm: "/showcase/reels/radiation-space.webm", poster: "/showcase/reels/radiation-space.jpg", mp4: "/showcase/reels/radiation-space.mp4", fit: "cover" } },
 ];
 
 // The fan the five captures rest in: outer screens sit lower and lean out, the middle one
@@ -117,15 +117,16 @@ function fanStyle(i: number, count: number): CSSProperties {
  * is fixed by the grid, so they cost nothing above the fold and shift nothing when they land.
  */
 function FamilyFan() {
-  // Overlapped like a hand of cards so each screen is large enough to read in the 2x2 tile;
-  // the middle screen sits on top, the outer ones tuck behind it.
+  // Overlapped like a hand of cards. The fan is a size container: each screen is as tall as the
+  // tile allows (or as wide as five can share), and the overlap is whatever makes the five
+  // span the width exactly (see .family-fan in globals.css). The middle screen sits on top.
   const mid = (apps.length - 1) / 2;
   return (
-    <div className="absolute inset-x-4 bottom-0 top-24 md:top-28 z-10 flex items-end justify-center px-2 sm:px-6 pt-4 overflow-hidden">
+    <div className="family-fan absolute inset-x-4 bottom-0 top-24 md:top-28 z-10 flex items-end justify-center px-2 sm:px-6 pt-2 overflow-hidden">
       {apps.map((app, i) => (
         <div
           key={app.slug}
-          className={`family-screen relative shrink-0 w-[24%] aspect-[480/935] ${i ? "-ml-[4%]" : ""} overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-xl`}
+          className="family-screen relative shrink-0 overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-xl"
           style={{ ...fanStyle(i, apps.length), zIndex: 10 - Math.round(Math.abs(i - mid) * 2) }}
         >
           <Image
@@ -133,7 +134,7 @@ function FamilyFan() {
             alt=""
             fill
             className="object-cover object-top"
-            sizes="(max-width: 768px) 24vw, 240px"
+            sizes="(max-width: 768px) 30vw, 260px"
           />
         </div>
       ))}
@@ -172,9 +173,7 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
             src={item.image}
             alt={item.alt}
             fill
-            className={item.cover
-              ? "object-cover transition-transform duration-1000 group-hover:scale-105"
-              : "object-contain p-2 opacity-60 transition-transform duration-1000 group-hover:scale-105"}
+            className="object-contain p-2 opacity-60 transition-transform duration-1000 group-hover:scale-105"
             sizes="(max-width: 768px) 65vw, 280px"
           />
         )}
