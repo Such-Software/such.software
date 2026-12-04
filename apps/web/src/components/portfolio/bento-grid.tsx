@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HoverVignette } from "@/components/showcase/hover-vignette";
+import { FamilyFan } from "@/components/portfolio/family-fan";
 import { apps } from "@/lib/apps";
 
 // Literal class strings per color so Tailwind's JIT keeps them (no dynamic interpolation).
@@ -99,49 +100,6 @@ const items: Item[] = [
   { name: "radiation.space", tagline: "The space radiation environment in 3D, free in the browser.", color: "blue", span: 1, image: "/showcase/reels/radiation-space.jpg", alt: "Earth and its radiation belts in 3D on radiation.space", href: "/products/radiation-space", vignette: { webm: "/showcase/reels/radiation-space.webm", poster: "/showcase/reels/radiation-space.jpg", mp4: "/showcase/reels/radiation-space.mp4", fit: "cover" } },
 ];
 
-// The fan the five captures rest in: outer screens sit lower and lean out, the middle one
-// stands straight. On hover/focus they level out one after another (see .family-screen in
-// globals.css). Indexed by position, so it stays symmetric if the family changes size.
-function fanStyle(i: number, count: number): CSSProperties {
-  const offset = i - (count - 1) / 2;
-  return {
-    "--i": i,
-    "--rest-y": `${Math.abs(offset) * 9}px`,
-    "--rest-r": `${offset * 2.5}deg`,
-  } as CSSProperties;
-}
-
-/**
- * Five live web builds, side by side. Real captures of each game running in a browser, not
- * mockups; lazy-loaded through next/image at the size they are shown, in boxes whose size
- * is fixed by the grid, so they cost nothing above the fold and shift nothing when they land.
- */
-function FamilyFan() {
-  // Overlapped like a hand of cards. The fan is a size container: each screen is as tall as the
-  // tile allows (or as wide as five can share), and the overlap is whatever makes the five
-  // span the width exactly (see .family-fan in globals.css). The middle screen sits on top.
-  const mid = (apps.length - 1) / 2;
-  return (
-    <div className="family-fan absolute inset-x-4 bottom-0 top-24 md:top-28 z-10 flex items-end justify-center px-2 sm:px-6 pt-2 overflow-hidden">
-      {apps.map((app, i) => (
-        <div
-          key={app.slug}
-          className="family-screen relative shrink-0 overflow-hidden rounded-t-lg md:rounded-t-xl border border-b-0 border-foreground/15 bg-muted shadow-xl"
-          style={{ ...fanStyle(i, apps.length), zIndex: 10 - Math.round(Math.abs(i - mid) * 2) }}
-        >
-          <Image
-            src={app.screen}
-            alt=""
-            fill
-            className="object-cover object-top"
-            sizes="(max-width: 768px) 30vw, 260px"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function BentoCard({ item, delay }: { item: Item; delay: number }) {
   // Feature tiles (a live vignette) drop the static screenshot, since the transparent poster is the
   // rest state, and grow + lift above their neighbours on hover so the animation is the focus.
@@ -184,7 +142,7 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
 
   const className = `bento-item group/tile ${spanClass[item.span]} ${rowClass[item.rows ?? 1]}${
     feature
-      ? " relative z-0 transition-transform duration-500 ease-out will-change-transform motion-safe:hover:scale-[1.05] motion-safe:hover:z-30 focus-visible:z-30"
+      ? `${item.family ? " h-[520px] md:h-auto" : ""} relative z-0 transition-transform duration-500 ease-out will-change-transform motion-safe:hover:scale-[1.05] motion-safe:hover:z-30 focus-visible:z-30`
       : ""
   }`;
   const style = { animationDelay: `${delay}ms`, "--tile-accent": accentHex[item.color] } as CSSProperties;
@@ -202,7 +160,7 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
 
 export const PortfolioGrid = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[300px] gap-6 w-full max-w-7xl mx-auto p-4 z-10 relative">
+    <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[minmax(300px,auto)] md:auto-rows-[300px] gap-6 w-full max-w-7xl mx-auto p-4 z-10 relative">
       {items.map((item, i) => (
         <BentoCard key={item.name} item={item} delay={i * 75} />
       ))}
