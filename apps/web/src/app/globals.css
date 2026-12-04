@@ -407,6 +407,16 @@ html[data-splash="skip"] #splash-overlay {
   pointer-events: none;
   transition: opacity 300ms ease;
 }
+.family-fan { container-type: size; }
+/* Screen width: 46% of the fan's height (90% height at the 480x935 capture aspect), but never
+   more than a third of its width. Overlap: the five span the width exactly, step - width. */
+.family-screen {
+  --w: min(46cqh, 34cqw);
+  width: var(--w);
+  aspect-ratio: 480 / 935;
+  margin-left: min(0px, calc(25cqw - 1.25 * var(--w)));
+}
+.family-screen:first-child { margin-left: 0; }
 .family-screen {
   transform: translateY(var(--rest-y, 0)) rotate(var(--rest-r, 0deg));
   transform-origin: 50% 100%;
