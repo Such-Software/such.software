@@ -19,12 +19,12 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "10 Minute Blocks: A Show in Ten-Minute Blocks | Such Software",
     description:
-      "10 Minute Blocks is a video series from Such Software: conversations with founders and about the things that trip people up, from crypto custody to burnout. Every block comes with the full conversation and its transcript.",
+      "10 Minute Blocks is a show from Such Software in ten-minute blocks: the history of money, proof of work, founders on how they started, and the things that trip people up. Every block has its chapters and full transcript.",
     path: "/products/10-minute-blocks",
     image: "/images/og/10-minute-blocks.png",
     socialTitle: "10 Minute Blocks: A Show in Ten-Minute Blocks",
     socialDescription:
-      "Conversations with founders and about the things that trip people up, from crypto custody to burnout. Presented by Such Software.",
+      "The history of money, proof of work, founders on how they started, and the things that trip people up. Presented by Such Software.",
   }),
   keywords: [
     "10 minute blocks",
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is 10 Minute Blocks?",
-    a: "A show in ten-minute blocks, presented by Such Software. Every episode is a block: about ten minutes on one subject, cut from a longer conversation.",
+    a: "A show in ten-minute blocks, presented by Such Software. Every episode is a block: about ten minutes on one subject, cut from a longer talk or conversation.",
   },
   {
     q: "What if I want more than ten minutes?",
-    a: "The full conversation sits beside each block, with chapters and a complete transcript, for anyone who wants the rest.",
+    a: "The full talk or conversation sits beside each block, with chapters and a complete transcript, for anyone who wants the rest.",
   },
   {
-    q: "Where will I watch it?",
-    a: "On 10minuteblocks.com and on YouTube at @10minuteblocks: full episodes, ten-minute cuts, and shorts.",
+    q: "Where do I find it?",
+    a: "On 10minuteblocks.com: every block with its chapters, sources and full transcript.",
   },
 ];
 
@@ -57,7 +57,7 @@ const jsonLd = {
   name: "10 Minute Blocks",
   url: SITE,
   description:
-    "A show in ten-minute blocks: conversations with founders and about the things that trip people up, from crypto custody to burnout.",
+    "A show in ten-minute blocks: the history of money, proof of work, founders on how they started, and the things that trip people up.",
   author: { "@type": "Organization", name: "Such Software" },
   publisher: { "@type": "Organization", name: "Such Software" },
 };
@@ -74,10 +74,10 @@ const series = [
 ];
 
 const lineup = [
-  { n: "00", title: "The History of Money" },
-  { n: "01", title: "Proof of work, three ways" },
-  { n: "02", title: "What do you charge?", series: "Founder's Blocks" },
-  { n: "03", title: "Where's your crypto safest?", series: "Mental Blocks" },
+  { n: "00", title: "The History of Money", slug: "block-0" },
+  { n: "01", title: "Proof of work, three ways", slug: "block-1" },
+  { n: "02", title: "What do you charge?", series: "Founder's Blocks", slug: "founders-blocks-1" },
+  { n: "03", title: "Where's your crypto safest?", series: "Mental Blocks", slug: "mental-blocks-1" },
 ];
 
 export default function TenMinuteBlocksPage() {
@@ -116,9 +116,6 @@ export default function TenMinuteBlocksPage() {
             className="rounded-[22%]"
           />
           <div>
-            <span className="inline-flex items-center rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-1">
-              Coming Soon
-            </span>
             <h1 className="text-4xl md:text-5xl font-bold text-emerald-700 dark:text-emerald-400 leading-none">
               10 Minute Blocks
             </h1>
@@ -130,10 +127,11 @@ export default function TenMinuteBlocksPage() {
 
         <div className="prose dark:prose-invert max-w-none mb-12">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            10 Minute Blocks is our video series: conversations with founders
-            and about the things that trip people up, from crypto custody to
-            burnout. It is made in the open, in short blocks you can finish,
-            and every episode comes with its full transcript. Its home is{" "}
+            10 Minute Blocks is our show in short blocks you can finish: the
+            history of money, proof of work, founders on how they started, and
+            the things that trip people up, from crypto custody to burnout.
+            Every block comes with its chapters and full transcript. Its home
+            is{" "}
             <a
               href={SITE}
               target="_blank"
@@ -161,7 +159,15 @@ export default function TenMinuteBlocksPage() {
           <ul className="space-y-2 text-muted-foreground">
             {lineup.map((b) => (
               <li key={b.n}>
-                <strong className="font-mono">Block {b.n}:</strong> {b.title}
+                <strong className="font-mono">Block {b.n}:</strong>{" "}
+                <a
+                  href={`${SITE}/episodes/${b.slug}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 dark:text-emerald-400 hover:underline"
+                >
+                  {b.title}
+                </a>
                 {b.series ? <span> ({b.series})</span> : null}
               </li>
             ))}

@@ -148,11 +148,10 @@ const products: Product[] = [
   {
     slug: "10-minute-blocks",
     title: "10 Minute Blocks",
-    description: "A show in ten-minute blocks: conversations with founders and about the things that trip people up, from crypto custody to burnout. Every block comes with the full conversation and its transcript. Coming to 10minuteblocks.com.",
+    description: "A show in ten-minute blocks: the history of money, proof of work, a founder on how he started, and where to keep your crypto. Each block has its chapters and full transcript at 10minuteblocks.com.",
     color: "emerald",
     icon: "/images/products/10-minute-blocks.png",
-    releaseDate: null,
-    comingSoon: true,
+    releaseDate: "2026-12-08",
   },
   {
     slug: "mushroom-capital",
