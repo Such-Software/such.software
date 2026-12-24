@@ -7,6 +7,12 @@ import { useState, useEffect, useRef } from "react";
 import { Button } from "@repo/ui/components/button";
 import { EVENTS, track } from "@/lib/analytics";
 
+function referral() {
+  const page = new URLSearchParams(window.location.search).get("from");
+  return page && ["webshops", "services", "custom-websites"].includes(page)
+    ? page
+    : "direct";
+}
 function SubmitButton({ label = "Send Message" }: { label?: string }) {
   const { pending } = useFormStatus();
   return (
@@ -39,7 +45,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
   const noteStart = () => {
     if (startedRef.current) return;
     startedRef.current = true;
-    track(EVENTS.contactStarted, { source });
+    track(EVENTS.contactStarted, { source, service: referral() });
   };
 
   const isSupport = source === "support";
@@ -50,7 +56,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
       formRef.current.reset();
       setToken("");
       startedRef.current = false;
-      track(EVENTS.contactSubmitted, { source });
+      track(EVENTS.contactSubmitted, { source, service: referral() });
     }
   }, [state.success, source]);
 
@@ -59,7 +65,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
       ref={formRef}
       action={formAction}
       onInput={noteStart}
-      className="space-y-8 w-full max-w-6xl mx-auto section-container"
+      className="space-y-6 w-full max-w-6xl mx-auto section-container max-sm:!p-4"
     >
       <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -ml-32 -mb-32" />
@@ -71,7 +77,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
         <p className="text-muted-foreground text-lg mt-3 max-w-2xl text-balance">
           {isSupport
             ? "Found a bug? Have a feature request? We read every message and typically respond within 24 hours."
-            : "Tell us about your technical challenges. From Medusa v2 migrations to real-time custom engines, we're ready to architect your solution."}
+            : "What do you sell or want to build? A link to what you have is enough."}
         </p>
       </div>
 
@@ -110,7 +116,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
             htmlFor="email"
             className="text-sm font-semibold tracking-wide uppercase text-muted-foreground ml-1"
           >
-            {isSupport ? "Email" : "Work Email"}
+            Email
           </label>
           <input
             name="email"
@@ -147,7 +153,7 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
           placeholder={
             isSupport
               ? "Describe the issue or suggestion. Include your device, OS version, and game version if reporting a bug..."
-              : "What are you building? Mention any specific constraints, timelines, or technologies..."
+              : "A few details about your project…"
           }
           required
           aria-describedby={
@@ -170,10 +176,10 @@ export function ContactForm({ source = "inquiry" }: ContactFormProps) {
       <input type="hidden" name="token" value={token} />
 
       <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-4 relative z-10 border-t border-border/50">
-        <div className="scale-100 flex items-center gap-3">
+        <div className="flex flex-col w-full md:w-auto items-center gap-2">
           <TurnstileWidget onVerify={setToken} />
-          <p className="text-[10px] text-muted-foreground max-w-[120px] leading-tight">
-            Protected by Cloudflare Turnstile to ensure human delivery.
+          <p className="text-sm text-muted-foreground text-center">
+            Spam check by Cloudflare Turnstile.
           </p>
         </div>
         <div className="w-full md:w-auto">

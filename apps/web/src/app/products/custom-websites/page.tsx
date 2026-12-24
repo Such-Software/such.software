@@ -97,7 +97,7 @@ export default function CustomWebsitesPage() {
         </div>
 
         <div className="text-center">
-          <Link href="/contact">
+          <Link href="/?from=custom-websites#contact">
             <Button size="lg">Start a Project</Button>
           </Link>
         </div>

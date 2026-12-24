@@ -8,11 +8,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Smirk Wallet: Non-Custodial Crypto Tipping | Such Software",
-  description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. A non-custodial browser wallet: your keys never leave your device.",
+  description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. Available for desktop and as a browser extension.",
   alternates: { canonical: "/products/smirk-wallet" },
   openGraph: {
     title: "Smirk Wallet: Non-Custodial Crypto Tipping by Username",
-    description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. A non-custodial browser wallet: your keys never leave your device.",
+    description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. Available for desktop and as a browser extension.",
     type: "website",
     images: ["/images/og/smirk-wallet.png"],
   },
@@ -41,11 +41,11 @@ export default function SmirkWalletPage() {
       <JsonLd data={softwareAppLd({
         name: "Smirk Wallet",
         path: "/products/smirk-wallet",
-        description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. A non-custodial browser wallet: your keys never leave your device.",
+        description: "Tip BTC, LTC, XMR, WOW, and GRIN on Telegram or Discord by username. Available for desktop and as a browser extension.",
         category: "FinanceApplication",
-        operatingSystem: "Chrome, Firefox (browser extension)",
+        operatingSystem: "Windows, macOS, Linux, Chrome, Firefox",
         price: "0",
-        offerUrl: "https://smirk.cash",
+        offerUrl: "https://smirk.cash/downloads",
       })} />
       <Header />
       <div id="main-content" className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20">
@@ -60,13 +60,13 @@ export default function SmirkWalletPage() {
         <div className="prose dark:prose-invert max-w-none mb-12">
           <p className="text-xl text-muted-foreground leading-relaxed">
             Non-custodial multi-currency wallet for social tipping. 
-            Tip anyone on Telegram or Discord by username. Your keys never leave your browser.
+            Tip anyone on Telegram or Discord by username. Download for macOS, Windows or Linux, or use the browser extension.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-4 mb-12">
-          <a href="https://smirk.cash" target="_blank" rel="noopener noreferrer">
-            <Button size="lg">Visit smirk.cash</Button>
+          <a href="https://smirk.cash/downloads" target="_blank" rel="noopener noreferrer">
+            <Button size="lg">Download for desktop</Button>
           </a>
           <a href="https://github.com/Such-Software/smirk-extension/releases" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="lg">Download Extension</Button>
@@ -136,7 +136,7 @@ export default function SmirkWalletPage() {
           </p>
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <Link href="/blog/smirk-wallet-release">
             <Button>Read the Blog Post</Button>
           </Link>

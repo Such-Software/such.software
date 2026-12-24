@@ -16,7 +16,7 @@ const products: Product[] = [
   {
     slug: "webshops",
     title: "Webshops",
-    description: "Custom online stores on revenue-share pricing. No upfront cost. Built on headless Medusa.",
+    description: "Online stores and appointment calendars. Explore real shops and try a sample booking.",
     color: "emerald",
     icon: "/images/products/occupy-wallets.png",
     releaseDate: "2025-01-01",
@@ -40,7 +40,7 @@ const products: Product[] = [
   {
     slug: "smirk-wallet",
     title: "Smirk Wallet",
-    description: "Non-custodial multi-asset browser wallet. Send, receive, and tip by username on Telegram and Discord. BTC, LTC, XMR, WOW, GRIN.",
+    description: "Desktop wallet and browser extension. Send, receive, and tip by username on Telegram and Discord. BTC, LTC, XMR, WOW, GRIN.",
     color: "amber",
     icon: "/images/products/smirk-wallet.png",
     releaseDate: "2026-03-01",
@@ -104,7 +104,7 @@ const products: Product[] = [
   {
     slug: "barns-and-neutrons",
     title: "Barns & Neutrons",
-    description: "A cozy exploration-puzzle game across the real Chart of Nuclides: the anti-spreadsheet. Capture neutrons, coax decays, and light up the chart while learning honest nuclear physics. Desktop and mobile.",
+    description: "A cozy exploration-puzzle game across the real Chart of Nuclides: the anti-spreadsheet. Capture neutrons, coax decays, and light up the chart while exploring nuclear physics. Try the beam bench and sign up for early access.",
     color: "yellow",
     icon: "/images/products/barns-and-neutrons.svg",
     releaseDate: null,
@@ -131,7 +131,7 @@ const products: Product[] = [
   {
     slug: "bloomword",
     title: "Bloomword",
-    description: "A daily word game where everyone gets the same letters and races the sunset; every word you find grows a biome-specific, living 3D typographic tree. Build streaks, collect biomes, and share your bloom. Free in the browser, on iOS, Android, and desktop.",
+    description: "A daily word game where everyone gets the same letters and races the sunset; every word you find grows a biome-specific, living 3D typographic tree. Meet the Living Type visitors in the web game. Free in the browser, on iOS, Android, and desktop.",
     color: "green",
     icon: "/images/products/bloomword.png",
     releaseDate: "2026-07-06",
@@ -156,11 +156,10 @@ const products: Product[] = [
   {
     slug: "mushroom-capital",
     title: "Mushroom Capital",
-    description: "A cozy 3D idle game where you build and tend a living fungal ecosystem. Grow your colony, bank Capital, and prestige with Heirloom Spores. Tilt-shift toybox worlds, mobile-first with web and desktop cross-progression. Soft launch this summer.",
+    description: "A cozy 3D idle game where you build and tend a living fungal ecosystem. Grow your colony, bank Capital, and prestige with Heirloom Spores. Play the browser beta.",
     color: "orange",
     icon: "/images/products/mushroom-capital.png",
     releaseDate: null,
-    comingSoon: true,
   },
 ];
 

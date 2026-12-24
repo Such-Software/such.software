@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Mushroom Capital: Cozy 3D Idle Mushroom Game | Such Software",
     description:
-      "Mushroom Capital is a cozy 3D idle and async-social game where you build and tend a living fungal ecosystem. Grow your colony, bank Capital, and prestige with Heirloom Spores. Coming to mobile, web, and desktop.",
+      "Mushroom Capital is a cozy 3D idle and async-social game where you build and tend a living fungal ecosystem. Grow your colony, bank Capital, and prestige with Heirloom Spores. Play the browser beta.",
     path: "/products/mushroom-capital",
     socialTitle: "Mushroom Capital: Tend a Living Fungal Ecosystem",
     socialDescription:
-      "A cozy 3D idle and async-social game with a tilt-shift toybox aesthetic. Grow a colony, earn Capital, prestige with Heirloom Spores. Coming soon from Such Software.",
+      "A cozy 3D idle and async-social game with a tilt-shift toybox aesthetic. Grow a colony, earn Capital, prestige with Heirloom Spores. Try the web beta.",
   }),
   keywords: [
     "idle game",
@@ -39,15 +39,15 @@ const faqs = [
   },
   {
     q: "Is it multiplayer?",
-    a: "It's async-social: your world is yours, but you connect with others between sessions. Cross-progression means one save follows you across mobile, web, and desktop.",
+    a: "You tend your own terrarium and meet other players in town to trade.",
   },
   {
     q: "What platforms?",
-    a: "Mobile-first (iOS and Android), with web and desktop cross-progression. Built in Godot 4.",
+    a: "The public beta runs in a web browser.",
   },
   {
     q: "When is it out?",
-    a: "A soft launch is planned for summer 2026, with a wider launch in September around the Kennett Square Mushroom Festival. Its home is mushroom.capital.",
+    a: "You can play the beta now at play.mushroom.capital.",
   },
 ];
 
@@ -60,7 +60,7 @@ const jsonLd = {
     "A cozy 3D idle and async-social game where you build and tend a living fungal ecosystem, with a tilt-shift toybox aesthetic and cross-progression.",
   applicationCategory: "Game",
   genre: ["Simulation", "Casual", "Idle"],
-  gamePlatform: ["iOS", "Android", "PC", "Web"],
+  gamePlatform: ["Web"],
   author: { "@type": "Organization", name: "Such Software" },
   publisher: { "@type": "Organization", name: "Such Software" },
 };
@@ -83,8 +83,8 @@ const features = [
     body: "Your world is yours, but it's better with others between sessions: light, unpressured social hooks, not a leaderboard grind.",
   },
   {
-    title: "Cross-progression",
-    body: "One save follows you across mobile, web, and desktop, so your colony is always where you are.",
+    title: "Snail races",
+    body: "Take a break from the terrarium and head to the snail races.",
   },
 ];
 
@@ -125,7 +125,7 @@ export default function MushroomCapitalPage() {
           />
           <div>
             <span className="inline-flex items-center rounded-full bg-orange-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400 mb-1">
-              Coming Soon
+              Browser beta
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-orange-600 dark:text-orange-400 leading-none">
               Mushroom Capital
@@ -141,15 +141,14 @@ export default function MushroomCapitalPage() {
             Mushroom Capital is a cozy 3D idle game where you build and tend a
             living fungal ecosystem: a stylized, tilt-shift toybox that keeps
             growing while you&rsquo;re away. Bank Capital as you go, prestige
-            with Heirloom Spores, and carry one save across mobile, web, and
-            desktop. Its home is at{" "}
+            with Heirloom Spores, or head into town to trade.{" "}
             <a
-              href="https://mushroom.capital"
+              href="https://play.mushroom.capital/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-orange-600 dark:text-orange-400 hover:underline"
             >
-              mushroom.capital
+              Play the browser beta
             </a>
             .
           </p>
@@ -177,8 +176,7 @@ export default function MushroomCapitalPage() {
               modules and PostgreSQL.
             </li>
             <li>
-              <strong>Cross-progression:</strong> one account across mobile,
-              web, and desktop.
+              <strong>Availability</strong> · Browser beta.
             </li>
             <li>
               <strong>Economy:</strong> a clean two-currency prestige loop:
@@ -208,12 +206,12 @@ export default function MushroomCapitalPage() {
           </Link>
           <span>•</span>
           <a
-            href="https://mushroom.capital"
+            href="https://play.mushroom.capital/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground transition-colors"
           >
-            mushroom.capital
+            Play the browser beta
           </a>
           <span>•</span>
           <span>Contact: apps@such.software</span>

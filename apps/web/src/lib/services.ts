@@ -119,7 +119,7 @@ const gamesProof: Proof[] = [
 // Games & Apps: they are genuinely both a game we ship AND a game that teaches).
 // radiation.space's blurb is taken from its own home page and wiki, not written fresh.
 const educationProof: Proof[] = [
-  { title: "Barns & Neutrons", blurb: "A cozy exploration-puzzle game across the real Chart of Nuclides: capture neutrons, coax decays, and learn honest nuclear physics. Our premiere visual work.", img: "/images/products/barns-and-neutrons.svg", href: "/products/barns-and-neutrons", tag: "Coming soon" },
+  { title: "Barns & Neutrons", blurb: "A cozy exploration-puzzle game across the real Chart of Nuclides: capture neutrons, coax decays, and learn honest nuclear physics. Try the beam bench and sign up for early access.", img: "/images/products/barns-and-neutrons.svg", href: "/products/barns-and-neutrons", tag: "Building" },
   { title: "Nuclear consulting & training", blurb: "PhD-led radiation-science teaching: Monte Carlo methods with GEANT4, shielding and dose fundamentals, detector physics, and open-source labs.", href: "https://jwinterm.github.io/geant4-radiation-labs/", tag: "Service" },
   { title: "radiation.space", blurb: "Space radiation in 3D: the particles and photons of space from the heliosphere down to low Earth orbit, with spectra, shielding, and dose at any point, and every number traced to a paper, a standard, or a dataset. Built for learning and early trade studies; MIT-licensed.", href: "https://radiation.space", tag: "Live" },
   { title: "Numchangers", blurb: "A kids math game (ages 5-8) where numbers morph into dots, shapes, and 3D characters, so arithmetic becomes a visible action instead of a quiz. Godot, mobile-first.", tag: "Early" },

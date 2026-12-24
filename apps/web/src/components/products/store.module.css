@@ -1,0 +1,75 @@
+.shop {
+  color: var(--ink);
+  background: var(--paper);
+  padding: clamp(14px, 3vw, 40px);
+  border-radius: 22px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  gap: 6px;
+  font-size: 0.96rem;
+}
+.top strong {
+  font: 700 1.75rem var(--face);
+}
+.shop h1,
+.shop h2,
+.top strong {
+  font-family: var(--face);
+  font-weight: 700;
+  line-height: 1.06;
+}
+.shop h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.shop h2 {
+  font-size: 1.55rem;
+  margin: 14px 0 8px;
+}
+.shop legend {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.shop fieldset {
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.shop button {
+  font-weight: 600;
+  min-height: 48px;
+  vertical-align: middle;
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 8px 11px;
+  margin: 4px 8px 4px 0;
+  line-height: 1.25;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.shop button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.shop button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.shop button[aria-pressed="true"],
+.shop .solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.shop button:disabled {
+  cursor: default;
+  opacity: 0.67;
+  border-style: dashed;
+}

@@ -86,9 +86,9 @@ function ProductIcon({ product }: { product: Product }) {
 function ProductCardInner({ product }: { product: Product }) {
   return (
     <Card className={`glass-card h-full min-h-[200px] ${colorClasses[product.color]} transition-all`}>
-      <div className="flex items-center gap-4 mb-3">
+      <div className="flex flex-wrap items-center gap-4 mb-3">
         <ProductIcon product={product} />
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0 [overflow-wrap:anywhere]">
           <h2 className={`text-2xl font-bold ${titleColors[product.color]}`}>
             {product.title}
           </h2>
@@ -125,7 +125,7 @@ export function ProductsGrid({ products }: { products: Product[] }) {
 
   return (
     <>
-      <div className="mb-8 flex items-center justify-end gap-3">
+      <div className="mb-8 flex items-center justify-end flex-wrap gap-3">
         <label htmlFor="product-sort" className="text-sm text-muted-foreground">
           Sort by
         </label>
@@ -140,7 +140,7 @@ export function ProductsGrid({ products }: { products: Product[] }) {
         </select>
       </div>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {sorted.map((product, i) => (
           <ScrollReveal key={product.slug} delay={(i % 3) * 0.08}>
             <Link href={`/products/${product.slug}`} className="block h-full">

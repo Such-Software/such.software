@@ -40,7 +40,7 @@ Bauhaus Echo is built with [libGDX](https://libgdx.com/), a Java-based cross-pla
 
 - **Android** via the standard Android SDK (compileSdk 35, minSdk 21)
 - **iOS and iPad** via [RoboVM/MobiVM](https://mobivm.com/), an ahead-of-time compiler that translates Java bytecode to native ARM
-- **Desktop** via LWJGL3, packaged with [Construo](https://github.com/nicklaus-dev/construo) and bundled JRE via jlink for a self-contained native app
+- **Desktop** via LWJGL3, packaged with [Construo](https://plugins.gradle.org/plugin/io.github.fourlastor.construo/2.1.0) and bundled JRE via jlink for a self-contained native app
 - **Web** via [GWT](http://www.gwtproject.org/) (Google Web Toolkit), which compiles the Java source to JavaScript
 
 This means we write game logic once and it runs everywhere. Platform-specific code (ads, billing, leaderboard networking) is abstracted behind interfaces that each launcher implements.

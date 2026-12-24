@@ -154,7 +154,11 @@ export default function TenMinuteBlocksPage() {
           ))}
         </div>
 
-        <h2 className="text-2xl font-bold mb-6">The first blocks</h2>
+        <h2 className="text-2xl font-bold mb-6">Watch the latest blocks</h2>
+<div className="grid sm:grid-cols-2 gap-4 mb-6">{[[4,"Space Radiation"],[5,"How Big Is Big Enough?"]].map(([n,title])=><div className="p-5 border rounded-xl" key={n}><p>Block {n}</p><h3 className="text-xl font-bold mb-3">{title}</h3>
+<div className="flex gap-4 flex-wrap">{["ten","full"].map(c=><a key={c} className="py-2 underline" href={SITE+"/episodes/block-"+n+"/?cut="+c+"#watch"}>{c==="ten"?"10-minute cut":"Full episode"}</a>)}</div></div>)}</div>
+<p className="mb-10">Follow Block 4 into <a className="underline" href="https://radiation.space/">radiation.space</a> or try the <a className="underline" href="https://barnsandneutrons.com/">Barns &amp; Neutrons beam bench</a>.</p>
+<h2 className="text-2xl font-bold mb-6">The first blocks</h2>
         <div className="section-container border-l-4 border-emerald-500 mb-12">
           <ul className="space-y-2 text-muted-foreground">
             {lineup.map((b) => (

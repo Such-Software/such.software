@@ -12,8 +12,9 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Bloomword: Daily Word Game with a Living Tree | Such Software",
     description:
-      "Bloomword is a daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Five biomes, streaks, and a bloom to share. Play free in your browser, on iOS, Android, and desktop.",
+      "Bloomword is a daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Living Type on the web, streaks, and a bloom to share. Play free in your browser, on iOS, Android, and desktop.",
     path: "/products/bloomword",
+    image: "/images/blog/bat-card.jpg",
     socialTitle: "Bloomword: Find the Day's Words, Grow a Living Tree",
     socialDescription:
       "A daily word game where every word you find grows a biome-specific, living 3D typographic tree. Play free in your browser, or on iOS and Android.",
@@ -58,7 +59,7 @@ const jsonLd = {
   name: "Bloomword",
   url: "https://such.software/products/bloomword",
   description:
-    "A daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Five biomes, streaks, and a bloom to share.",
+    "A daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Living Type on the web, streaks, and a bloom to share.",
   applicationCategory: "Game",
   genre: ["Word", "Puzzle", "Casual"],
   gamePlatform: ["Web browser", "iOS", "Android", "Windows", "macOS", "Linux"],
@@ -76,8 +77,8 @@ const features = [
     body: "Every word you find grows a 3D typographic tree, rendered in real time by our in-house typograph-engine. Your finished board is a shareable piece of generative art.",
   },
   {
-    title: "Five biomes",
-    body: "Forest, desert, mushroom, kelp, and prairie; each biome gives the day's tree its own palette and character, so no two blooms look alike.",
+    title: "Living Type on the web",
+    body: "Some words bring visitors. Watch a bat tuck the letters of its name into a cape in the web game.",
   },
   {
     title: "Built for the daily habit",
@@ -162,7 +163,7 @@ export default function BloomwordPage() {
         </div>
 
         <div className="mb-12">
-          <AppButtons slug="bloomword" />
+          <AppButtons slug="bloomword" /><Link href="/blog/bloomword-bat" className="inline-block text-lg font-bold underline mt-5">See how we folded three letters into a bat →</Link>
         </div>
 
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>

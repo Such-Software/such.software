@@ -17,6 +17,10 @@ import { getAllSlugs, getPost } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/json-ld";
 
+function Visitor({name}:{name:"bat"|"fox"}){
+ const path="/images/blog/bloomword-"+name;
+ return <figure className="mx-auto max-w-sm"><video aria-label={name==="bat"?"Six tracked hinges fold the bat’s wings like a cape":"Dots count the spheres in the fox’s tail as it bends"} muted controls playsInline preload="none" width="540" height="960" poster={path+".webp"} src={path+".mp4"} className="w-full rounded-2xl"/><figcaption>Bloomword · {name==="bat"?"Wing joints":"Tail curve"} · 17 seconds, silent</figcaption></figure>
+}
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
@@ -35,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The tab wants the site name; a shared link already shows the domain, so the post's own
     // title is the whole card.
     socialTitle: post.title,
+    image: slug==="bloomword-bat" ? "/images/blog/bat-card.jpg" : undefined,
     publishedTime: post.date || undefined,
   });
 }
@@ -75,6 +80,7 @@ export default async function BlogPost({ params }: Props) {
               // doing.
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
+              Visitor,
               StoreButtons,
               VeganIqStoreButtons,
               SuchoiceStoreButtons,

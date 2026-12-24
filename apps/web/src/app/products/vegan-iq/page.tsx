@@ -77,7 +77,7 @@ export default function VeganIqPage() {
         </div>
 
         <div className="mb-12">
-          <AppButtons slug="vegan-iq" />
+          <a href="https://veganiq.site/" className="inline-block mb-5 text-lg font-semibold underline">What’s in the pesto? Try three questions →</a><AppButtons slug="vegan-iq" /><p className="mt-4">Check the <a className="underline" href="https://veganiq.site/is-pesto-vegan/">recipe sources</a> or join the Daily discussion in the game.</p>
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Features</h2>

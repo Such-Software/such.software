@@ -92,7 +92,7 @@ export default function ServicesPage() {
               <div>
                 <h3 className="text-xl font-bold mb-1">Occupy Wallets</h3>
                 <a
-                  href="https://occupywallets.art"
+                  href="https://occupywallets.art/us"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -102,7 +102,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed">
-              With us since day one. Five years on WordPress, migrating to a custom Medusa v2 storefront this spring.
+              After five years on WordPress, Occupy Wallets now sells originals and prints in a Medusa storefront. The artist can mark a piece sold and keep it on display.
             </p>
           </Card>
         </ScrollReveal>

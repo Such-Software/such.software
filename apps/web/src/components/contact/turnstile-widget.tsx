@@ -1,10 +1,14 @@
-'use client';
-import { Turnstile } from '@marsidev/react-turnstile';
-import { useState, useEffect, useRef } from 'react';
+"use client";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useState, useEffect, useRef } from "react";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-export function TurnstileWidget({ onVerify }: { onVerify: (token: string) => void }) {
+export function TurnstileWidget({
+  onVerify,
+}: {
+  onVerify: (token: string) => void;
+}) {
   const [mounted, setMounted] = useState(false);
   const [error, setError] = useState(false);
   // Lazy-load gate: Turnstile pulls ~450KB of challenge scripts the moment it
@@ -24,7 +28,7 @@ export function TurnstileWidget({ onVerify }: { onVerify: (token: string) => voi
   useEffect(() => {
     if (near) return;
     const el = placeholderRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    if (!el || typeof IntersectionObserver === "undefined") {
       setNear(true);
       return;
     }
@@ -35,27 +39,36 @@ export function TurnstileWidget({ onVerify }: { onVerify: (token: string) => voi
           io.disconnect();
         }
       },
-      { rootMargin: '800px' },
+      { rootMargin: "800px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
 
   if (!SITE_KEY) {
-    console.warn('NEXT_PUBLIC_TURNSTILE_SITE_KEY is not set');
+    console.warn("NEXT_PUBLIC_TURNSTILE_SITE_KEY is not set");
     return null;
   }
 
   // Only render on client after mount (hydration) AND once the form is near
   // the viewport (see above).
   if (!mounted || !near) {
-    return <div ref={placeholderRef} className="h-[65px] w-[300px]" />;
+    return (
+      <div ref={placeholderRef} className="h-[140px] w-full max-w-[150px]" />
+    );
   }
 
   if (error) {
     return (
       <div className="text-xs text-muted-foreground">
-        Security check unavailable
+        Security check unavailable.{" "}
+        <button
+          type="button"
+          className="underline p-3"
+          onClick={() => setError(false)}
+        >
+          Retry check
+        </button>
       </div>
     );
   }
@@ -64,9 +77,12 @@ export function TurnstileWidget({ onVerify }: { onVerify: (token: string) => voi
     <Turnstile
       siteKey={SITE_KEY}
       onSuccess={onVerify}
-      onError={() => setError(true)}
-      onExpire={() => onVerify('')}
-      options={{ theme: 'auto' }}
+      onError={() => {
+        onVerify("");
+        setError(true);
+      }}
+      onExpire={() => onVerify("")}
+      options={{ theme: "auto", size: "compact" }}
     />
   );
 }

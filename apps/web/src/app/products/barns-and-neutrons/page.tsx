@@ -32,7 +32,7 @@ const faqs = [
   { q: "Is it educational?", a: "Yes, but through play, not lectures. Every animation reflects real physics, and discoveries unlock real-world context (Tc-99m in medical imaging, Am-241 in smoke detectors, C-14 in dating) along with half-lives, Q-values, and cornerstone papers. The data is grounded in open sources like ENDF, IAEA, and NIST." },
   { q: "What does “Barns” mean?", a: "A barn is the real unit of nuclear cross-section (10⁻²⁴ cm²), a measure of how likely a nucleus is to interact with a neutron. The neutron-capture puzzles are literally about tuning energy to hit that cross-section." },
   { q: "What platforms will it be on?", a: "It is built in Godot for desktop (Windows, macOS, Linux) and mobile (iOS, Android)." },
-  { q: "When is it out?", a: "It is in active development. The first playable slice (the Mo-99 → Tc-99m neighborhood) is the current milestone. Follow Such Software for release news." },
+  { q: "When is it out?", a: "It is in active development. The website has a beam experiment and an early access signup." },
 ];
 
 const jsonLd = {
@@ -98,6 +98,7 @@ export default function BarnsAndNeutronsPage() {
           </p>
         </div>
 
+        <div className="mb-8 flex flex-wrap gap-4"><a className="underline font-semibold" href="https://barnsandneutrons.com/">Try the beam bench and sign up for early access</a><Link href="/products/10-minute-blocks" className="underline">Watch Space Radiation</Link></div>
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           {features.map((f) => (
@@ -137,7 +138,7 @@ export default function BarnsAndNeutronsPage() {
         <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
           <Link href="/products" className="hover:text-foreground transition-colors">All Products</Link>
           <span>•</span>
-          <Link href="/support" className="hover:text-foreground transition-colors">Get notified / Feedback</Link>
+          <a href="https://barnsandneutrons.com/" className="underline">Try the beam bench and join early access</a>
           <span>•</span>
           <span>Contact: apps@such.software</span>
         </div>

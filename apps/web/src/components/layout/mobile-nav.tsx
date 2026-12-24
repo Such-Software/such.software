@@ -1,8 +1,18 @@
-'use client';
+"use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaHouse, FaBoxesStacked, FaNewspaper, FaCircleInfo, FaGear, FaGamepad, FaCoins } from "react-icons/fa6";
+import {
+  FaEllipsis,
+  FaHouse,
+  FaBoxesStacked,
+  FaNewspaper,
+  FaCircleInfo,
+  FaGear,
+  FaGamepad,
+  FaCoins,
+} from "react-icons/fa6";
 
 const navItems = [
   { href: "/", label: "Home", icon: FaHouse },
@@ -14,12 +24,9 @@ const navItems = [
   { href: "/about", label: "About", icon: FaCircleInfo },
 ];
 
-/**
- * `visible` is driven by the home-page "entered" state so the bottom bar stays
- * hidden under the splash. Defaults to visible everywhere else.
- */
 export function MobileNav({ visible = true }: { visible?: boolean }) {
   const pathname = usePathname();
+  const [expanded, toggle] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -36,25 +43,63 @@ export function MobileNav({ visible = true }: { visible?: boolean }) {
       aria-label="Mobile navigation"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
+      {expanded && (
+        <div
+          id="additional-links"
+          className="flex justify-around border-b border-border"
+        >
+          {navItems
+            .filter((i) => ["Crypto", "Blog", "About"].includes(i.label))
+            .map((i) => (
+              <Link
+                key={i.href}
+                className="px-2 py-4 text-sm font-medium"
+                onClick={() => toggle(false)}
+                href={i.href}
+              >
+                {i.label}
+              </Link>
+            ))}
+          <Link
+            className="px-2 py-4 text-sm font-medium"
+            href="/support"
+            onClick={() => toggle(false)}
+          >
+            Support
+          </Link>
+        </div>
+      )}
       <div className="flex justify-around items-center h-16 px-1">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 rounded-lg transition-colors ${
-                active
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              <span className="text-[10px] font-medium">{item.label}</span>
-            </Link>
-          );
-        })}
+        {navItems
+          .filter((i) => !["Crypto", "Blog", "About"].includes(i.label))
+          .map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                onClick={() => toggle(false)}
+                href={item.href}
+                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 rounded-lg transition-colors ${
+                  active
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className="text-xs font-medium">{item.label}</span>
+              </Link>
+            );
+          })}
+        <button
+          type="button"
+          aria-expanded={expanded}
+          className="flex flex-1 items-center flex-col gap-1 py-2 text-xs font-medium"
+          onClick={() => toggle(!expanded)}
+        >
+          <FaEllipsis className="h-5 w-5" aria-hidden="true" />
+          {expanded ? "Close" : "More"}
+        </button>
       </div>
     </nav>
   );
