@@ -25,7 +25,7 @@ const sections: ProductSection[] = [
         title: "Bloomword",
         description:
           "Grow a forest with the words you find in today’s letters.",
-        icon: "/images/products/letter-bat.jpg",
+        icon: "/images/products/bloomword.png",
         href: "/products/bloomword",
       },
       {

@@ -19,12 +19,9 @@ import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/json-ld";
 
 import { ParticleComparison } from "@/components/particle-comparison";
 
-function Visitor({ name }: { name: "bat" | "fox" }) {
-  const path = "/showcase/reels/zoo-" + name;
-  const caption =
-    name === "bat"
-      ? "The Bs spread into wings and two pink As perk up."
-      : "The letters of FOX come together and the fox trots in place.";
+function GrowthComparison() {
+  const path = "/showcase/reels/bloomword-growth";
+  const caption = "PAYER and REPAY grow a trunk and a branch on the left and two mushroom stalks on the right.";
   return (
     <figure className="mx-auto">
       <video
@@ -63,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     socialTitle: post.title,
     image:
       slug === "bloomword-bat"
-        ? "/images/blog/letter-wings.jpg"
+        ? "/images/blog/bloomword-growth.jpg"
         : slug === "radiation-space-primer"
           ? "/images/blog/photon-pair.jpg"
           : undefined,
@@ -126,7 +123,7 @@ export default async function BlogPost({ params }: Props) {
               // doing.
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
-                Visitor,
+                GrowthComparison,
                 ParticleComparison,
                 StoreButtons,
                 VeganIqStoreButtons,
