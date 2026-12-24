@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // every page as "modified now" on every build, which is noise that dilutes the freshness
   // signal. Bump this when the site's static content meaningfully changes. (Blog posts carry
   // their own per-post dates below.)
-  const updated = new Date("2026-12-02");
+  const updated = new Date("2026-12-24");
 
   const staticPages: MetadataRoute.Sitemap = staticRoutes().map((route) => ({
     url: route === "/" ? base : `${base}${route}`,

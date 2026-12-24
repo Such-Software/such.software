@@ -50,7 +50,7 @@ export const apps: AppEntry[] = [
     name: "Bloomword",
     tagline: "A daily word game where every word you find grows a living tree.",
     icon: "/images/products/bloomword.png",
-    screen: "/images/apps/web/bloomword.webp",
+    screen: "/images/apps/web/bloomword-forest.webp",
     screenAlt: "Bloomword running in a browser: a tree of letters above the Daily Puzzle menu",
     play: "https://play.bloomword.earth",
     shop: "https://shop.bloomword.earth",

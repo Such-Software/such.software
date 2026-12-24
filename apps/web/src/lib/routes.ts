@@ -10,6 +10,7 @@ const APP_DIR = path.join(process.cwd(), "src", "app");
  * the difference between this list and the hand-kept sitemap it replaces.
  */
 const EXCLUDED: Record<string, string> = {
+  "/products/meatspace": "Archived prototype retained for existing links",
   "/contact":
     "redirects to /#contact, and a sitemap should name the destination, not the door",
 };

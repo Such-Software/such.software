@@ -17,9 +17,31 @@ import { getAllSlugs, getPost } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/json-ld";
 
-function Visitor({name}:{name:"bat"|"fox"}){
- const path="/images/blog/bloomword-"+name;
- return <figure className="mx-auto max-w-sm"><video aria-label={name==="bat"?"Six tracked hinges fold the bat’s wings like a cape":"Dots count the spheres in the fox’s tail as it bends"} muted controls playsInline preload="none" width="540" height="960" poster={path+".webp"} src={path+".mp4"} className="w-full rounded-2xl"/><figcaption>Bloomword · {name==="bat"?"Wing joints":"Tail curve"} · 17 seconds, silent</figcaption></figure>
+import { ParticleComparison } from "@/components/particle-comparison";
+
+function Visitor({ name }: { name: "bat" | "fox" }) {
+  const path = "/showcase/reels/zoo-" + name;
+  const caption =
+    name === "bat"
+      ? "The Bs spread into wings and two pink As perk up."
+      : "The letters of FOX come together and the fox trots in place.";
+  return (
+    <figure className="mx-auto">
+      <video
+        aria-label={caption}
+        muted
+        controls
+        playsInline
+        preload="none"
+        width="960"
+        height="540"
+        poster={path + ".jpg"}
+        src={path + ".mp4"}
+        className="w-full rounded-2xl"
+      />
+      <figcaption>{caption} · 8 seconds, silent</figcaption>
+    </figure>
+  );
 }
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,7 +61,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The tab wants the site name; a shared link already shows the domain, so the post's own
     // title is the whole card.
     socialTitle: post.title,
-    image: slug==="bloomword-bat" ? "/images/blog/bat-card.jpg" : undefined,
+    image:
+      slug === "bloomword-bat"
+        ? "/images/blog/letter-wings.jpg"
+        : slug === "radiation-space-primer"
+          ? "/images/blog/photon-pair.jpg"
+          : undefined,
     publishedTime: post.date || undefined,
   });
 }
@@ -51,22 +78,41 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <main className="relative min-h-screen flex flex-col items-center bg-background text-foreground">
-      <JsonLd data={articleLd({ title: post.title, description: post.excerpt, slug, date: post.date })} />
-      <JsonLd data={breadcrumbLd([
-        { name: "Home", path: "/" },
-        { name: "Blog", path: "/blog" },
-        { name: post.title, path: `/blog/${slug}` },
-      ])} />
+      <JsonLd
+        data={articleLd({
+          title: post.title,
+          description: post.excerpt,
+          slug,
+          date: post.date,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${slug}` },
+        ])}
+      />
       <Header />
-      <article id="main-content" className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20">
-        <Link href="/blog" className="text-sm text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 mb-8 inline-flex items-center gap-2 transition-colors">
+      <article
+        id="main-content"
+        className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20"
+      >
+        <Link
+          href="/blog"
+          className="text-sm text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 mb-8 inline-flex items-center gap-2 transition-colors"
+        >
           ← Back to Blog
         </Link>
 
         <div className="glass-card mt-6">
           <header className="mb-8 pb-6 border-b border-border">
-            <time className="text-sm text-muted-foreground">{post.dateDisplay}</time>
-            <h1 className="text-3xl md:text-4xl font-bold mt-2">{post.title}</h1>
+            <time className="text-sm text-muted-foreground">
+              {post.dateDisplay}
+            </time>
+            <h1 className="text-3xl md:text-4xl font-bold mt-2">
+              {post.title}
+            </h1>
             {post.excerpt && (
               <p className="text-muted-foreground mt-3">{post.excerpt}</p>
             )}
@@ -80,14 +126,16 @@ export default async function BlogPost({ params }: Props) {
               // doing.
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
-              Visitor,
-              StoreButtons,
-              VeganIqStoreButtons,
-              SuchoiceStoreButtons,
-              BauhausEchoStoreButtons,
-              SuchMoonLaunchStoreButtons,
-              WownerogueLinks,
-            }} />
+                Visitor,
+                ParticleComparison,
+                StoreButtons,
+                VeganIqStoreButtons,
+                SuchoiceStoreButtons,
+                BauhausEchoStoreButtons,
+                SuchMoonLaunchStoreButtons,
+                WownerogueLinks,
+              }}
+            />
           </div>
         </div>
       </article>

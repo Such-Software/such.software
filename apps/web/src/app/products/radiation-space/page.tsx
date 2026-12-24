@@ -34,7 +34,7 @@ const SITE = "https://radiation.space";
 const faqs = [
   {
     q: "What is radiation.space?",
-    a: "A free, browser-based explorer of the space radiation environment: the solar wind, galactic and anomalous cosmic rays, Jovian electrons, the Van Allen belts, albedo neutrons and solar particle events. Pick a planet, an orbit or a point in space and it gives the particle spectra there, what a spacecraft wall does to them, and the dose to a person and to a silicon chip.",
+    a: "A free, browser-based explorer of the space radiation environment: the solar wind, galactic and anomalous cosmic rays, Jovian electrons, the Van Allen belts, albedo neutrons and solar particle events. Pick a planet, an orbit or a point in space and it gives the particle spectra there, what a spacecraft wall does to them, and estimates of dose for a person and a silicon chip.",
   },
   {
     q: "Where do the numbers come from?",
@@ -113,33 +113,31 @@ export default function RadiationSpacePage() {
           ← Back to Products
         </Link>
 
-        <div className="flex items-center gap-4 mb-2">
-          <Image src="/images/products/radiation-space.svg" alt="radiation.space icon" width={64} height={64} className="rounded-[22%]" />
+        <div className="flex flex-wrap items-center gap-3 mb-2">
+          <Image src="/images/products/radiation-space.svg" alt="" width={64} height={64} className="rounded-[22%] size-12 sm:size-16" />
           <div>
-            <span className="inline-flex items-center rounded-full bg-cyan-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 mb-1">
+            <span className="inline-flex items-center rounded-full bg-cyan-400/15 px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400 mb-1">
               Live
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-cyan-600 dark:text-cyan-400 leading-none">radiation.space</h1>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-cyan-800 dark:text-cyan-400 leading-none">radiation.space</h1>
           </div>
         </div>
-        <p className="text-base text-muted-foreground mb-6">The space radiation environment in 3D, with every number traced to its source.</p>
+        <p className="text-base text-muted-foreground mb-6">A 3D guide to the radiation environment in space.</p>
 
         <div className="prose dark:prose-invert max-w-none mb-8">
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Radiation is the hard limit on long crewed missions and a leading cause of spacecraft failures, but
-            the tools that estimate it are written for specialists. radiation.space puts the same physics in
-            a 3D scene anyone can explore: the radiation belts, cosmic rays and solar storms, the spectra at
-            any point, what a spacecraft wall does to them, and the resulting dose.
+          <p className="max-w-3xl text-lg text-muted-foreground">
+            Compare modeled radiation along an orbit, follow an iron nucleus through a sheet of aluminum, or try a light experiment in the interactive particle primer.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3 mb-12">
           <a
             href={SITE}
-            className="inline-flex items-center rounded-lg bg-cyan-600 px-5 py-2.5 font-semibold text-white hover:bg-cyan-500 transition-colors"
+            className="inline-flex items-center rounded-lg bg-cyan-800 px-5 py-2.5 font-semibold text-white hover:bg-cyan-700 transition-colors"
           >
             Open radiation.space
           </a>
+          <Link className="inline-flex items-center rounded-lg border border-cyan-500/40 px-5 py-2.5 font-semibold" href="/blog/radiation-space-primer">Try the three-filter experiment</Link>
           <a
             href={`${SITE}/wiki/`}
             className="inline-flex items-center rounded-lg border border-cyan-500/40 px-5 py-2.5 font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-500 transition-colors"
@@ -183,7 +181,7 @@ export default function RadiationSpacePage() {
         <div className="space-y-6 mb-12">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h3 className="font-bold mb-1 text-cyan-600 dark:text-cyan-400">{f.q}</h3>
+              <h3 className="font-bold mb-1 text-cyan-800 dark:text-cyan-400">{f.q}</h3>
               <p className="text-muted-foreground">{f.a}</p>
             </div>
           ))}
@@ -191,11 +189,11 @@ export default function RadiationSpacePage() {
 
         <p className="text-muted-foreground mb-12">
           Like the physics? Our game{" "}
-          <Link href="/products/barns-and-neutrons" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+          <Link href="/products/barns-and-neutrons" className="text-cyan-800 dark:text-cyan-400 underline">
             Barns &amp; Neutrons
           </Link>{" "}
           teaches the nuclear side of it, and our{" "}
-          <Link href="/services" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+          <Link href="/services" className="text-cyan-800 dark:text-cyan-400 underline">
             nuclear &amp; radiation modeling
           </Link>{" "}
           work is available for hire.

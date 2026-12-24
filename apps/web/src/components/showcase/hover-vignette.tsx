@@ -92,7 +92,12 @@ export function HoverVignette({
       video.pause();
       // Snap back to frame 0 (the rest state) so the tile art shows cleanly again.
       try {
-        video.currentTime = 0;
+        if (wrap.closest('[data-feature]')) {
+          // On these reels the resting image is a key moment inside the shot.
+          video.load();
+        } else {
+          video.currentTime = 0;
+        }
       } catch {
         /* not yet loaded: nothing to reset */
       }
@@ -102,7 +107,7 @@ export function HoverVignette({
     if (window.matchMedia('(hover: none)').matches) {
       const io = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) play();
+          if (entry.intersectionRatio >= 0.5) play();
           else stop();
         },
         { threshold: 0.5 },
@@ -117,7 +122,7 @@ export function HoverVignette({
     // The focusable/hoverable element is the tile link (an ancestor). focusin/focusout
     // bubble from it, and mouseenter/mouseleave cover pointer hover over the whole card.
     const trigger: HTMLElement =
-      (wrap.closest('.bento-item') as HTMLElement | null) ?? (wrap.parentElement as HTMLElement) ?? wrap;
+      (wrap.closest('.bento-item, [data-feature]') as HTMLElement | null) ?? (wrap.parentElement as HTMLElement) ?? wrap;
 
     trigger.addEventListener('mouseenter', play);
     trigger.addEventListener('mouseleave', stop);

@@ -11,12 +11,13 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Meatspace: A Deduction Game After the Upload | Such Software",
     description:
-      "Meatspace is a deduction game set in the ruins of the Ingestion: humanity's failed mass upload into the Lattice. Reconstruct a lost person from fragments, through a living meat-vs-cyber crossfade. In development.",
+      "Meatspace is a deduction game set in the ruins of the Ingestion: humanity's failed mass upload into the Lattice. Reconstruct a lost person from fragments, through a living meat-vs-cyber crossfade. Archived prototype.",
     path: "/products/meatspace",
     socialTitle: "Meatspace: Find Who You Lost in the Wreck of the Upload",
     socialDescription:
-      "A deduction game in the ruins of a failed mass mind-upload, with a living meat-vs-cyber crossfade and an optional multiplayer mode. In development by Such Software.",
+      "A deduction game in the ruins of a failed mass mind-upload, with a living meat-vs-cyber crossfade and an optional multiplayer mode. A Such Software prototype.",
   }),
+  robots: { index: false, follow: true },
   keywords: [
     "deduction game",
     "narrative mystery game",
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: "What platforms and when?",
-    a: "Built in Godot for desktop and mobile; the marketing site is live at meatspace.place and the game is in active development. Follow Such Software for release news.",
+    a: "We built the prototype in Godot for desktop and mobile. This page is an archive.",
   },
 ];
 
@@ -125,7 +126,7 @@ export default function MeatspacePage() {
           />
           <div>
             <span className="inline-flex items-center rounded-full bg-pink-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-pink-600 dark:text-pink-400 mb-1">
-              In Development
+              Archived prototype
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-pink-600 dark:text-pink-400 leading-none">
               Meatspace

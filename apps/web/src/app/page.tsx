@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HoverVignette } from "@/components/showcase/hover-vignette";
 import { PortfolioGrid } from "@/components/portfolio/bento-grid";
 import { ContactForm } from "@/components/contact/contact-form";
 
@@ -24,11 +24,11 @@ export default function Home() {
           id="hero-title"
           className="hero-title text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl md:text-7xl font-bold mb-6 pb-2"
         >
-          Online stores, apps and games
+          Games, apps and online stores
         </h1>
         <p className="max-w-xl text-xl text-muted-foreground mb-6">
-          We’re a software studio in Kennett Square, Pennsylvania. We build for
-          clients and make games of our own.
+          Play a game on your lunch break. Open a shop for your life’s work. We
+          build both in Kennett Square, Pennsylvania.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mb-9">
           <Link
@@ -50,58 +50,70 @@ export default function Home() {
           className="scroll-mt-28 w-full max-w-6xl grid sm:grid-cols-2 gap-5 text-left mb-12"
         >
           {[
-            [
-              "Bloomword",
-              "A word game with a shy bat. Read the letters on its wings before it folds them up.",
-              "wing",
-              "Play Bloomword",
-              "https://play.bloomword.earth/",
-              "Inside the animation",
-              "/blog/bloomword-bat",
-            ],
-            [
-              "Occupy Wallets",
-              "An artist’s shop where sold originals can stay on view alongside prints.",
-              "artist-shop",
-              "Visit the shop",
-              "https://occupywallets.art/us",
-              "Explore webshops",
-              "/products/webshops",
-            ],
-          ].map(([title, copy, slug, label, url, more, href]) => (
-            <article
-              key={slug}
-              className="rounded-3xl overflow-hidden border border-border bg-background/85"
-            >
-              <a href={url} data-work={slug} className="block p-5 group">
-                <div className="-m-5 mb-5 overflow-hidden">
-                  <Image
-                    alt=""
-                    width={960}
-                    height={450}
-                    priority
-                    sizes="(max-width:640px) 100vw, 550px"
-                    className={
-                      "object-cover aspect-[2/1] w-full motion-safe:transition-transform motion-safe:group-hover:scale-105 " +
-                      (slug === "artist-shop" ? "brightness-150" : "")
-                    }
-                    src={"/images/products/" + slug + ".webp"}
+            {
+              title: "Bloomword",
+              tag: "Word game",
+              reel: "zoo-bat",
+              copy: "Grow a forest one word at a time. Here’s a peek at the new neighbors we’re building out of letters.",
+              label: "Play today’s puzzle",
+              url: "https://play.bloomword.earth/",
+              more: "How the bat got its wings",
+              href: "/blog/bloomword-bat",
+              accent: "text-lime-800 dark:text-lime-300",
+            },
+            {
+              title: "Le Morte Darthur",
+              tag: "Story preview",
+              reel: "arthur-ride",
+              copy: "A lady asks King Arthur for a champion. She gets the kitchen boy. She has a few things to say about that.",
+              label: "Watch the preview",
+              url: "/products/le-morte-darthur",
+              accent: "text-amber-800 dark:text-amber-300",
+            },
+          ].map(
+            ({ title, copy, tag, reel, label, url, more, href, accent }) => (
+              <article
+                key={reel}
+                data-feature={reel}
+                className="group relative isolate flex flex-col overflow-hidden rounded-3xl border border-border bg-background/85"
+              >
+                <div className="relative aspect-video bg-slate-950">
+                  <HoverVignette
+                    fit="cover"
+                    webm={`/showcase/reels/${reel}.webm`}
+                    mp4={`/showcase/reels/${reel}.mp4`}
+                    poster={`/showcase/reels/${reel}.jpg`}
                   />
                 </div>
-                <h2 className="text-3xl font-bold mb-2">{title}</h2>
-                <p className="mb-4">{copy}</p>
-                <span className="font-semibold underline underline-offset-4">
-                  {label} ↗
-                </span>
-              </a>
-              <Link
-                className="inline-block px-5 pb-5 underline underline-offset-4 text-muted-foreground"
-                href={href}
-              >
-                {more} →
-              </Link>
-            </article>
-          ))}
+                <div className="flex flex-col flex-1 p-5 sm:p-6">
+                  <span
+                    className={`text-sm uppercase font-bold tracking-widest ${accent}`}
+                  >
+                    {tag}
+                  </span>
+                  <h2 className="text-3xl font-bold mt-2 mb-2">{title}</h2>
+                  <p className="mb-4 text-lg text-muted-foreground">{copy}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5">
+                    <a
+                      href={url}
+                      data-work={reel}
+                      className="font-semibold py-3 underline underline-offset-4 after:absolute after:inset-0 after:z-20"
+                    >
+                      {label} {url.startsWith("/") ? "→" : "↗"}
+                    </a>
+                    {href && (
+                      <Link
+                        className="relative z-30 py-3 underline underline-offset-4"
+                        href={href}
+                      >
+                        {more} →
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
         </section>
         <ScrollReveal
           as="section"
@@ -133,24 +145,34 @@ export default function Home() {
               From the lab to the screen
             </h2>
             <p className="max-w-3xl text-lg text-muted-foreground">
-              Our founder,{" "}
+              Why do astronauts sometimes see flashes of light with their eyes
+              closed? Our founder,{" "}
               <Link className="underline" href="/about">
                 John Winter Murphy
               </Link>
-              , taught engineering and studied radiation. In{" "}
+              , takes up that question in{" "}
               <a
                 className="underline"
                 href="https://10minuteblocks.com/episodes/block-4/?cut=ten#watch"
               >
                 Space Radiation
               </a>
-              , he follows a particle through a spacecraft wall. You can run the
-              experiment yourself at{" "}
-              <a className="underline" href="https://radiation.space/">
+              . At{" "}
+              <a
+                className="underline"
+                href="https://radiation.space/collisions/?scene=wall&amp;particle=Fe56"
+              >
                 radiation.space
               </a>
-              .
+              , follow the fragments that scatter when an iron nucleus hits
+              aluminum.
             </p>
+            <Link
+              href="/blog/radiation-space-primer"
+              className="inline-block mt-5 text-lg underline"
+            >
+              Try a light experiment from the particle primer →
+            </Link>
           </div>
         </ScrollReveal>
 

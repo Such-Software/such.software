@@ -6,6 +6,10 @@ const isWebkit = (browserName: string) => browserName === "webkit";
 
 const pages = [
   { name: "Home", path: "/" },
+  { name: "Portfolio", path: "/products" },
+  { name: "Arthur", path: "/products/le-morte-darthur" },
+  { name: "Photon comparison", path: "/blog/radiation-space-primer" },
+  { name: "Bloomword creatures", path: "/blog/bloomword-bat" },
   { name: "Services", path: "/services" },
   { name: "Apps", path: "/apps" },
   { name: "Crypto", path: "/crypto" },

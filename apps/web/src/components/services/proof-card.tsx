@@ -11,7 +11,8 @@ export function ProofCard({ p, accent }: { p: Proof; accent: string }) {
         {p.img ? (
           <Image
             src={p.img}
-            alt={p.title}
+            alt=""
+            sizes="48px"
             width={48}
             height={48}
             className="rounded-xl flex-shrink-0 h-12 w-12 object-cover bg-white/5"

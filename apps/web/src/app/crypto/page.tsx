@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const wallets: Proof[] = [
   {
     title: "Smirk Wallet",
-    blurb: "A non-custodial browser wallet for BTC, LTC, XMR, WOW, and GRIN. One 12-word seed derives all five; keys are generated and encrypted locally. Send, receive, and tip by username on Telegram and Discord.",
+    blurb: "A non-custodial desktop wallet and browser extension for BTC, LTC, XMR, WOW, and GRIN. One 12-word seed derives all five; keys are generated and encrypted locally. Send, receive, and tip by username on Telegram and Discord.",
     img: "/images/products/smirk-wallet.png",
     href: "/products/smirk-wallet",
     tag: "Live",
@@ -50,11 +50,12 @@ const integration: Proof[] = [
   },
   {
     title: "Payments integration",
+    img: "/images/products/payments.svg",
     blurb: "Stripe and other card processors, Monero and on-chain payments, and the reconciliation between them. Funds go to the merchant or the processor, never through us.",
     tag: "Service",
   },
   {
-    title: "Grin BTCPay plugin",
+    title: "Grin BTCPay plugin", img: "/images/products/grin.svg", href: "https://github.com/Such-Software/btcpayserver-grin-plugin",
     blurb: "An open-source BTCPay Server plugin we built to accept Grin (Mimblewimble) payments, including auto-Tor invoice exchange.",
     tag: "Open source",
   },
@@ -70,6 +71,7 @@ const network: Proof[] = [
   },
   {
     title: "wowne.ro",
+    img: "/images/products/wownero.svg",
     blurb: "The Wownero hub: network stats, services, play, and experiments.",
     href: "https://wowne.ro",
     tag: "Live",
@@ -123,12 +125,10 @@ export default function CryptoPage() {
       <div id="main-content" className="z-10 w-full max-w-5xl mx-auto py-20 px-4 pb-24 md:pb-20">
         <ScrollReveal className="mb-14">
           <div className={`text-left section-container border-l-4 ${borderL[pillar.accent]}`}>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Cryptocurrency &amp; payments</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Crypto &amp; payments</h1>
             <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">{pillar.lead}</p>
             <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed mt-4">
-              We have worked in cryptocurrency since 2014. This page covers our wallets,
-              payment integration for clients, and the public tools we run for the Monero and
-              Wownero communities.
+              We’ve worked in cryptocurrency since 2014. Today we build wallets, integrate payments for clients and run public tools for the Monero and Wownero communities.
             </p>
           </div>
         </ScrollReveal>
