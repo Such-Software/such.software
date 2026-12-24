@@ -65,13 +65,25 @@ export default function Home() {
               title: "Le Morte Darthur",
               tag: "Story preview",
               reel: "arthur-ride",
+              lightweight: "arthur-gallop",
               copy: "A lady asks King Arthur for a champion. She gets the kitchen boy. She has a few things to say about that.",
               label: "Watch the preview",
               url: "/products/le-morte-darthur",
               accent: "text-amber-800 dark:text-amber-300",
             },
           ].map(
-            ({ title, copy, tag, reel, label, url, more, href, accent }) => (
+            ({
+              title,
+              copy,
+              tag,
+              reel,
+              lightweight,
+              label,
+              url,
+              more,
+              href,
+              accent,
+            }) => (
               <article
                 key={reel}
                 data-feature={reel}
@@ -80,9 +92,10 @@ export default function Home() {
                 <div className="relative aspect-video bg-slate-950">
                   <HoverVignette
                     fit="cover"
-                    webm={`/showcase/reels/${reel}.webm`}
-                    mp4={`/showcase/reels/${reel}.mp4`}
-                    poster={`/showcase/reels/${reel}.jpg`}
+                    warmOnApproach={!!lightweight}
+                    webm={`/showcase/reels/${lightweight ?? reel}.webm`}
+                    mp4={`/showcase/reels/${lightweight ?? reel}.mp4`}
+                    poster={`/showcase/reels/${lightweight ?? reel}.${lightweight ? "webp" : "jpg"}`}
                   />
                 </div>
                 <div className="flex flex-col flex-1 p-5 sm:p-6">

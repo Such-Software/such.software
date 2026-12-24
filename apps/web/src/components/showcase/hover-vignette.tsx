@@ -18,6 +18,8 @@ type HoverVignetteProps = {
   /** contain (default): transparent overlay letterboxed over the tile art. cover: an opaque reel that
    *  FILLS the tile (no padding); the poster is the tile art. */
   fit?: 'contain' | 'cover';
+  /** Buffer a small opaque reel as its tile approaches the viewport. */
+  warmOnApproach?: boolean;
   className?: string;
 };
 
@@ -29,8 +31,8 @@ type HoverVignetteProps = {
  *  - Poster-first: the `poster` paints immediately; for `contain` overlays it is a
  *    transparent RGBA PNG so the overlay is INVISIBLE by default and the tile's own art
  *    shows through untouched. For `cover` reels the poster IS the tile art.
- *  - `preload="none"`: the video downloads NOTHING until an actual play() fires. Idle
- *    page weight is unchanged; a visitor who never hovers never pays a byte.
+ *  - Standard reels load on play. A small featured reel can opt into a one-time
+ *    warmup near the viewport unless reduced motion or data saving is enabled.
  *  - Trigger is hover AND focus-within of the interactive tile (the `.bento-item`
  *    ancestor link), so keyboard users get the same effect. Pause + reset to the poster
  *    on mouseleave / blur.
@@ -53,6 +55,7 @@ export function HoverVignette({
   webmDark,
   posterDark,
   mp4,
+  warmOnApproach = false,
   fit = 'contain',
   className,
 }: HoverVignetteProps) {
@@ -63,8 +66,12 @@ export function HoverVignette({
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    setAllowMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setAllowMotion(!reduced.matches);
+    sync();
     setMounted(true);
+    reduced.addEventListener('change', sync);
+    return () => reduced.removeEventListener('change', sync);
   }, []);
 
   // Pick the theme-matched asset (falls back to the light pair until mounted / when no dark asset is given).
@@ -81,6 +88,22 @@ export function HoverVignette({
     const canDecode = () =>
       !!video.canPlayType('video/webm; codecs="vp9"') || (!!mp4 && !!video.canPlayType('video/mp4'));
 
+    let warmup: IntersectionObserver | undefined;
+    if (warmOnApproach) {
+      const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      const conserve = network?.saveData || network?.effectiveType?.includes('2g') ||
+        matchMedia('(prefers-reduced-data: reduce)').matches;
+      if (!conserve && canDecode()) {
+        warmup = new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          // The browser chooses a single codec. Never load() over a play in progress.
+          if (video.paused && video.readyState === 0) video.preload = 'auto';
+        }, { rootMargin: '180px 0px' });
+        warmup.observe(wrap);
+      }
+    }
+
     const play = () => {
       if (!canDecode()) return;
       // play() on a preload="none" element kicks off the deferred fetch, then plays once
@@ -92,7 +115,11 @@ export function HoverVignette({
       video.pause();
       // Snap back to frame 0 (the rest state) so the tile art shows cleanly again.
       try {
-        if (wrap.closest('[data-feature]')) {
+        if (warmOnApproach) {
+          // Preserve the buffer for the next hover. The still covers the paused video.
+          video.style.opacity = '0';
+          if (video.readyState > 0) video.currentTime = 0;
+        } else if (wrap.closest('[data-feature]')) {
           // On these reels the resting image is a key moment inside the shot.
           video.load();
         } else {
@@ -114,6 +141,7 @@ export function HoverVignette({
       );
       io.observe(wrap);
       return () => {
+        warmup?.disconnect();
         io.disconnect();
         video.pause();
       };
@@ -124,28 +152,32 @@ export function HoverVignette({
     const trigger: HTMLElement =
       (wrap.closest('.bento-item, [data-feature]') as HTMLElement | null) ?? (wrap.parentElement as HTMLElement) ?? wrap;
 
+    if (warmOnApproach && trigger.matches(':hover, :focus-within')) play();
     trigger.addEventListener('mouseenter', play);
     trigger.addEventListener('mouseleave', stop);
     trigger.addEventListener('focusin', play);
     trigger.addEventListener('focusout', stop);
     return () => {
+      warmup?.disconnect();
       trigger.removeEventListener('mouseenter', play);
       trigger.removeEventListener('mouseleave', stop);
       trigger.removeEventListener('focusin', play);
       trigger.removeEventListener('focusout', stop);
       video.pause();
     };
-  }, [allowMotion, activeWebm, mp4]);
+  }, [allowMotion, activeWebm, mp4, warmOnApproach]);
 
   return (
     <div
       ref={wrapRef}
+      style={warmOnApproach ? { background: `center / cover url("${activePoster}")` } : undefined}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 z-[15] ${className ?? ''}`}
     >
       <video
         key={activeWebm}
         ref={videoRef}
+        onPlaying={warmOnApproach ? e => { if (!e.currentTarget.paused) e.currentTarget.style.opacity = '1'; } : undefined}
         className={fit === 'cover' ? 'h-full w-full object-cover' : 'h-full w-full object-contain p-2'}
         poster={activePoster}
         muted

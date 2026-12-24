@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HoverVignette } from "@/components/showcase/hover-vignette";
 import { FamilyFan } from "@/components/portfolio/family-fan";
+import { ShopWindow } from "./shop-window";
+import { showrooms, catalog, shopNames } from "@/lib/showrooms";
 import { apps } from "@/lib/apps";
 
 // Literal class strings per color so Tailwind's JIT keeps them (no dynamic interpolation).
@@ -77,6 +79,7 @@ type Item = {
    * each as a capture of its live web build. `image` and `alt` are unused for this tile.
    */
   family?: boolean;
+  shops?: boolean;
 };
 
 // Five tiles over a 3x3 grid: the app family is the 2x2 feature, Vegan IQ (the showcase app)
@@ -94,7 +97,7 @@ const items: Item[] = [
   // 3D smirk coin (our engine + sg_outline inset ink): rests smirk-up, hover tosses it with a
   // decelerating end-over-end tumble (the suchoice coin-flip feel), lands $-up, half-flips home.
   { name: "Smirk Wallet", tagline: "Desktop wallet and browser extension for social tipping.", color: "amber", span: 1, image: "/images/products/smirk-wallet.png", alt: "Smirk Wallet browser extension", href: "https://smirk.cash", external: true, vignette: { webm: "/showcase/vignettes/smirk.webm", poster: "/showcase/vignettes/smirk.png" } },
-  { name: "Webshops", tagline: "Custom storefronts we build and host on our own platform.", color: "emerald", span: 2, image: "/showcase/reels/webshops.jpg", alt: "Differently themed demo storefronts built on the same platform", href: "/products/webshops", vignette: { webm: "/showcase/reels/webshops.webm", poster: "/showcase/reels/webshops.jpg", mp4: "/showcase/reels/webshops.mp4", fit: "cover" } },
+  { name: "Webshops", tagline: "Online stores and booking calendars.", color: "emerald", span: 2, image: "", alt: "", href: "/products/webshops", shops: true },
   // Recorded from the live site's own renderer: the camera sways around Earth through the
   // radiation belts and back (a sine, so frame 119 meets frame 1 with no seam).
   { name: "radiation.space", tagline: "The space radiation environment in 3D, free in the browser.", color: "blue", span: 1, image: "/showcase/reels/radiation-space.jpg", alt: "Earth and its radiation belts in 3D on radiation.space", href: "/products/radiation-space", vignette: { webm: "/showcase/reels/radiation-space.webm", poster: "/showcase/reels/radiation-space.jpg", mp4: "/showcase/reels/radiation-space.mp4", fit: "cover" } },
@@ -103,7 +106,7 @@ const items: Item[] = [
 function BentoCard({ item, delay }: { item: Item; delay: number }) {
   // Feature tiles (a live vignette) drop the static screenshot, since the transparent poster is the
   // rest state, and grow + lift above their neighbours on hover so the animation is the focus.
-  const feature = !!item.vignette || !!item.family;
+  const feature = !!item.vignette || !!item.family || !!item.shops;
   const inner = (
     <Card className={`h-full glass-card group min-h-[300px] rounded-[2.5rem] ${cardBg[item.color]} cursor-pointer`}>
       {/* The brand pulse, as a light that travels the tile's edge while it is hovered or
@@ -116,8 +119,17 @@ function BentoCard({ item, delay }: { item: Item; delay: number }) {
       {item.family ? (
         <FamilyFan />
       ) : (
-      <div className={`absolute inset-x-4 bottom-4 top-24 rounded-lg overflow-hidden z-10 bg-black/5 dark:bg-white/5 border ${imgBorder[item.color]} shadow-inner`}>
-        {item.vignette ? (
+      <div className={`absolute inset-x-4 bottom-4 ${item.shops ? "top-28 sm:top-24" : "top-24"} rounded-lg overflow-hidden z-10 bg-black/5 dark:bg-white/5 border ${imgBorder[item.color]} shadow-inner`}>
+        {item.shops ? (
+          <ShopWindow scenes={shopNames.map(shop => {
+            const { name, lead, accent, paper, face } = showrooms[shop];
+            return {
+              name, lead, accent, paper, face,
+              booking: shop === "yoga" || shop === "coaching",
+              pictures: catalog[shop].slice(0,3).map(item => item.slug),
+            };
+          })} />
+        ) : item.vignette ? (
           <HoverVignette
             webm={item.vignette!.webm}
             poster={item.vignette!.poster}
