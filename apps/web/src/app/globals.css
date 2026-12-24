@@ -413,8 +413,10 @@ html[data-splash="skip"] #splash-overlay {
    smaller, lower, leaning out, shaded. The x step shrinks with depth (26cqw, then 40cqw)
    so the outer pair still shows a strip at the edges. */
 .family-card {
-  width: min(calc(97cqh * 480 / 935), 42cqw);
-  aspect-ratio: 480 / 935;
+  --phone-aspect: calc(480 / 935);
+  --phone-height: min(97cqh, calc(42cqw * 935 / 480));
+  width: calc(var(--phone-height) * var(--phone-aspect));
+  aspect-ratio: var(--phone-aspect);
   transform-origin: 50% 100%;
   transform:
     translateX(-50%)
@@ -423,9 +425,11 @@ html[data-splash="skip"] #splash-overlay {
     rotate(calc(var(--slot) * 3deg))
     scale(calc(1 - var(--depth) * 0.14));
 }
+/* Keep the full board, including the Plant button, at the other phones’ height. */
+.family-card[data-bloomword] { --phone-aspect: calc(468 / 1012); }
 /* A phone-width tile is narrow and short: let the front screen take more of the width. */
 @container (max-width: 520px) {
-  .family-card { width: min(calc(97cqh * 480 / 935), 62cqw); }
+  .family-card { --phone-height: min(97cqh, calc(62cqw * 935 / 480)); }
 }
 .family-shade {
   position: absolute;
