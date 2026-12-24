@@ -17,6 +17,7 @@ import { getAllSlugs, getPost } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/json-ld";
 
+import { BranchLayout } from "@/components/branch-layout";
 import { ParticleComparison } from "@/components/particle-comparison";
 
 function GrowthComparison() {
@@ -93,21 +94,21 @@ export default async function BlogPost({ params }: Props) {
       <Header />
       <article
         id="main-content"
-        className="z-10 w-full max-w-4xl mx-auto py-20 px-4 pb-24 md:pb-20"
+        className="z-10 w-full max-w-4xl mx-auto pt-8 px-4 pb-24 md:py-20"
       >
         <Link
           href="/blog"
-          className="text-sm text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 mb-8 inline-flex items-center gap-2 transition-colors"
+          className="text-sm text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 md:mb-8 inline-flex items-center gap-2 transition-colors"
         >
           ← Back to Blog
         </Link>
 
-        <div className="glass-card mt-6">
+        <div className="glass-card mt-6 max-sm:!p-5">
           <header className="mb-8 pb-6 border-b border-border">
             <time className="text-sm text-muted-foreground">
               {post.dateDisplay}
             </time>
-            <h1 className="text-3xl md:text-4xl font-bold mt-2">
+            <h1 className="text-3xl md:text-4xl font-bold mt-2 [overflow-wrap:anywhere]">
               {post.title}
             </h1>
             {post.excerpt && (
@@ -124,6 +125,7 @@ export default async function BlogPost({ params }: Props) {
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
                 GrowthComparison,
+                BranchLayout,
                 ParticleComparison,
                 StoreButtons,
                 VeganIqStoreButtons,

@@ -119,3 +119,11 @@
     transform: scale(1);
   }
 }
+/* The global reduced-motion duration can tween the old column widths for
+   one frame after the container query has already switched layouts. */
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .window * {
+    transition-property: none;
+  }
+}

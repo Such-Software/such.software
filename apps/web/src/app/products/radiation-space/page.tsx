@@ -122,7 +122,7 @@ export default function RadiationSpacePage() {
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-cyan-800 dark:text-cyan-400 leading-none">radiation.space</h1>
           </div>
         </div>
-        <p className="text-base text-muted-foreground mb-6">A 3D guide to the radiation environment in space.</p>
+        <p className="text-base text-muted-foreground mb-6">Orbital radiation models and interactive particle physics.</p>
 
         <div className="prose dark:prose-invert max-w-none mb-8">
           <p className="max-w-3xl text-lg text-muted-foreground">
@@ -137,7 +137,7 @@ export default function RadiationSpacePage() {
           >
             Open radiation.space
           </a>
-          <Link className="inline-flex items-center rounded-lg border border-cyan-500/40 px-5 py-2.5 font-semibold" href="/blog/radiation-space-primer">Try the three-filter experiment</Link>
+          <Link className="inline-flex items-center rounded-lg border border-cyan-500/40 px-5 py-2.5 font-semibold" href="/blog/radiation-space-primer">Read the technical report</Link>
           <a
             href={`${SITE}/wiki/`}
             className="inline-flex items-center rounded-lg border border-cyan-500/40 px-5 py-2.5 font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-500 transition-colors"

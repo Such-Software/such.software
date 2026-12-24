@@ -20,15 +20,17 @@ export default function Home() {
           aria-hidden="true"
           className="hero-aura pointer-events-none absolute left-1/2 top-24 sm:top-16 -z-10 h-64 w-[46rem] max-w-[92vw] rounded-full bg-[#12857e]/25 blur-3xl"
         />
+        <p className="mb-3 font-semibold text-base sm:text-lg tracking-wide text-teal-800 dark:text-teal-300">
+          Precision Engineering for Everyone
+        </p>
         <h1
           id="hero-title"
           className="hero-title text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl md:text-7xl font-bold mb-6 pb-2"
         >
-          Games, apps and online stores
+          Games, apps, and online stores
         </h1>
         <p className="max-w-xl text-xl text-muted-foreground mb-6">
-          Play a game on your lunch break. Open a shop for your life’s work. We
-          build both in Kennett Square, Pennsylvania.
+          An independent software studio in Kennett Square, Pennsylvania.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mb-9">
           <Link
@@ -93,6 +95,11 @@ export default function Home() {
                   <HoverVignette
                     fit="cover"
                     warmOnApproach={!!lightweight}
+                    motionFallback={
+                      lightweight
+                        ? "/showcase/reels/arthur-motion.webp"
+                        : undefined
+                    }
                     webm={`/showcase/reels/${lightweight ?? reel}.webm`}
                     mp4={`/showcase/reels/${lightweight ?? reel}.mp4`}
                     poster={`/showcase/reels/${lightweight ?? reel}.${lightweight ? "webp" : "jpg"}`}
@@ -154,37 +161,35 @@ export default function Home() {
             </p>
           </div>
           <div className="section-container text-left border-l-4 border-l-amber-500">
-            <h2 className="text-3xl font-bold mb-3">
-              From the lab to the screen
-            </h2>
+            <h2 className="text-3xl font-bold mb-3">Space radiation</h2>
             <p className="max-w-3xl text-lg text-muted-foreground">
-              Why do astronauts sometimes see flashes of light with their eyes
-              closed? Our founder,{" "}
-              <Link className="underline" href="/about">
-                John Winter Murphy
-              </Link>
-              , takes up that question in{" "}
+              Why do astronauts see flashes of light with their eyes closed? In{" "}
               <a
                 className="underline"
                 href="https://10minuteblocks.com/episodes/block-4/?cut=ten#watch"
               >
-                Space Radiation
+                10 Minute Blocks
               </a>
-              . At{" "}
+              , John Winter Murphy explores what happens when cosmic rays reach
+              an astronaut’s eyes.
+            </p>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              What gets through the spacecraft wall? At{" "}
               <a
                 className="underline"
                 href="https://radiation.space/collisions/?scene=wall&amp;particle=Fe56"
               >
                 radiation.space
               </a>
-              , follow the fragments that scatter when an iron nucleus hits
-              aluminum.
+              , pause a simulated collision and follow individual particles
+              through the aluminum.
             </p>
             <Link
               href="/blog/radiation-space-primer"
               className="inline-block mt-5 text-lg underline"
             >
-              Try a light experiment from the particle primer →
+              Read the technical report on radiation.space and its particle
+              primer →
             </Link>
           </div>
         </ScrollReveal>
