@@ -1,7 +1,7 @@
 ---
-title: "Spell BAT and you get a bat"
+title: "Why we turned off the ASCII filter in Bloomword"
 date: "2026-12-24"
-excerpt: "Every Daily puzzle in Bloomword now has a visitor hiding in its letters. Spell its name and it comes out of the word."
+excerpt: "We built Typograph to draw 3D scenes with letters. Nine months later, Bloomword still uses the engine. What happened to the shader that gave it its name?"
 draft: true
 ---
 
@@ -9,48 +9,94 @@ The letters for December 24 were **D E L O S V**. There are 23 words in there, a
 
 **LOVE** hangs a big pink heart in the sky. **DOVE** turns into a dove. **SLED** brings the visitor of the day, a sled loaded with presents.
 
-That's the new [Bloomword](https://play.bloomword.earth/). You still make words from a handful of letters, and every word still grows into part of a plant. Now some of the words answer back.
+That's the new [Bloomword](https://play.bloomword.earth/). You still make words from a handful of letters, and every word still grows into part of a plant, but now some words produce an extra result on screen.
 
-<BloomwordClip name="bloomword-article-bat" caption="The letters of BAT become the bat. Then they go home." />
+<BloomwordClip name="bloomword-article-bat" caption="Watch the B on the tree while the bat opens its wings." />
 
-## Somebody is hiding in the letters
+Keep an eye on three B’s in that shot. One stays on the tree. The other two fold up around the bat’s face. Getting a computer to draw a few hundred B’s was one of the first things we figured out. Getting it to keep track of those three turned out to be a different problem.
 
-Every Daily has one visitor. The top of the screen tells you how long its name is. Spell it, and copies of the letters lift off the plant, become parts of the creature, and fly back when the visit is over.
+## March and April · A tree made of letters
 
-Look at the bat again. Each letter does two jobs: the B's are its wings, the A's are its ears, and the T's are its feet. Its eyes are two zeros, which aren't in the word, but the bat needed eyes. The owl has parentheses for wings and small W's for the feathers on its chest. The mole digs with a pair of M's.
+We started work on Typograph in March, about a month before we started Bloomword. We wanted to see how far we could take the look of an old text terminal in a 3D game. We wrote a shader, a small program that runs on the graphics chip, so we could try the effect on anything we could draw.
 
-The place matches the guest. An octopus gets a kelp forest. A yeti gets snow. The calendar has 70 different visitors, from a slug to a garden gnome.
+We divided the picture into cells. For each cell, the shader could use the brightness, depth and material of the surface behind it to pick a character from a sheet of type. Move the camera and the shader makes those decisions again. A B in the leaves might be an R a frame later. For leaves, that worked pretty well.
 
-<BloomwordClip name="bloomword-article-worlds" caption="EARTH and WATER in four of the ten worlds." />
+On April 14 we checked in the first Bloomword code. The next day you could press **B** to grow a branch. Once it got 60% of the way out, a ball of foliage started to swell at the tip. By April 18 we could restrict the letters on the tree to the ones in your puzzle.
 
-<BloomwordClip name="bloomword-article-owl" caption="OWL: two O's for the eyes, three W's for the feathers, two L's for the feet." />
+## June · Why the ground curved up around the trunk
 
-## 529 words with side effects
+The first version of Typograph described the tree and the ground with distance functions. To draw a pixel, we stepped along a ray from the camera, using the distance to the nearest surface to decide how far to step next. This is called *sphere tracing*.
 
-RAIN rains. QUAKE shakes the ground. We picked 529 words that set off one of 25 events, and most puzzles contain a few. We don't tell you which.
+Look almost parallel to the ground and you can spend a very long time taking tiny steps. We set a minimum step size. That sped things up, but now a ray could step right through the ground. Near a tree, the distance to the trunk also affected the length of each step. On screen, a perfectly flat horizon bent up on either side of the tree.
 
-Grammar counts, too. **LOVE** gets one big heart. **LOVES** gets a small heart for every letter. **LOVED** leaves only the outline.
+We could straighten it by letting the steps get very small and allowing up to 400 of them per ray. The frame rate was a pretty good argument against doing that.
 
-<BloomwordClip name="bloomword-article-love" caption="LOVE, LOVES, and LOVED." />
+On June 13, Bloomword became the first game we moved to Typograph’s new mesh renderer. We let Godot draw the ground as a flat mesh. We kept the lettering shader. All it needed was the picture, the depth and a way to tell bark from leaves.
 
-Another 352 words are the names of animals. Spell RAT and you get a rat that says SQUEAK. Spell RATS and a whole row of them turns up, holding the word over their heads.
+## July to early December · Where a word belongs
 
-## A garden for the month
+We spent a good part of the summer getting characters to stay put on moving surfaces. Typograph gained materials that could put type directly on a 3D object. We could use one technique for a canopy full of letters and another for the word you’d just played.
 
-When a Daily ends, you plant it. Each day adds one small plant to an island, and by the end of the month you have a garden that nobody else has.
+Here’s the version of Bloomword we shipped on phones as 1.1.3. The same handful of letters grows a tree, kelp or mushrooms.
 
-There's a rain barrel next to it. Seven days of play put one drop in the barrel, and a missed day uses one up. Your streak can survive a long flight or a bad Tuesday.
+<BloomwordBoards />
 
-<BloomwordClip name="bloomword-article-garden" caption="Three weeks of puzzles, one plant for each day." />
+We liked being able to read the words against all that open space. After a few games, though, we knew pretty much what the next word would look like before we’d even found it.
 
-## Sharing without spoiling
+There was one exception we kept coming back to. You could already summon certain animals by spelling their names, and on Sundays we picked a puzzle around a featured creature. We wanted more of that moment when it matters *which* word you found.
 
-The picture you send to a friend covers your words with flowers and puts the visitor behind a bush. They can see how your garden grew, and they still have the whole puzzle to solve.
+## December 7 · The last S in SURVEYS
 
-## What it took
+One of our seven-letter practice boards turned up a nice example of the difference between drawing text on a screen and putting it on a tree. The last S in **SURVEYS** sank into the trunk. We were wrapping the word around a straight, tapered cylinder, but the bark wandered a little near the crown. The fix was to measure the actual surface under each letter and lift the word just enough to clear it.
 
-Our first bat in this style was made of 14,990 triangles, which is a lot of geometry for something that says BOO. The current one uses 4,904. A full garden of 18 words, with its landscape and its guest, has to stay under 350,000 triangles and 220 draw calls, because the same game runs in a browser tab.
+## December 22 · Taking a render pass out
 
-The calendar is filled through January 2, 2033, and it ships inside the game. One visitor we drew didn't make it. The only set of letters we have that spells PENGUIN also spells a word we'd rather not ask for at breakfast. We're looking for better letters.
+On December 22 we put a new version in the browser. We built every Daily around a visitor, added five environments and made the letters fly from your tiles to the plant. That last change gave us two animations to synchronize. What happens if the R gets there before the branch does?
 
-[Play today's puzzle](https://play.bloomword.earth/)
+We calculate when the growing tip will reach each letter’s spot. If the branch needs more time, we delay the launch of that letter. We can then tune the flight without sending an R out to hang in midair. In the December 22 build, each flight took 560 milliseconds. In the version shown here we’ve trimmed it to 450.
+
+<BloomwordClip name="bloomword-article-worlds" caption="EARTH and WATER, played in four different worlds." />
+
+We’d changed the look so much by then that we had to ask ourselves whether we were still using Typograph. We checked. The 1.1.3 phone code, the December 22 browser build and the build in these clips all point to the same engine revision, `bf82faa`.
+
+In 1.1.3, Typograph drew the scene twice. The first picture held the colors. The second recorded depth and a material number at each pixel. The lettering shader could then apply an effect to the leaves and leave the wood alone.
+
+By December we were already building letters into the leaves, the scenery and the words themselves. Bloomword could skip that second picture. We kept Typograph’s camera and 3D scene, switched off the extra viewport and replaced the final shader with one that handles glow, color and a little dithering.
+
+That left us with a slightly ridiculous bit of code in `living_look.gd`. We ask Typograph for a 3D camera, let it set up both views, then reach inside and free the second one. We’d like to be able to ask the engine for just the first view.
+
+## December 23 and 24 · Giving the bat its B’s
+
+Our first pass at the bat had **BAT** written across each wing. We tried building the whole animal out of letters, too. We liked the silhouette of the blocky version and the way you could pick out individual letters in the other one. We settled on a solid body and a few big letters that move with it.
+
+<BloomwordPasses />
+
+When you spell **BAT**, the game reads the position, size and orientation of each letter on the tree. It dims the originals. Two copies of the B start at exactly the same point and fly to opposite shoulders. One B is mirrored. Each A goes to an ear. Turn a T upside down and you get a fairly serviceable foot.
+
+Each B has a fixed place relative to its shoulder. Every frame we calculate where that puts it in the world. Here’s the calculation in GDScript, with the variables spelled out.
+
+```gdscript
+var joint: Node3D = e.on
+var offset: Transform3D = e.place
+var frame = joint.global_transform * offset
+```
+
+For a wing, `joint` is the shoulder and `offset` tells us how the B sits on it. The game sends the six letters’ transforms, plus the ones for the eyes and mouth, to the graphics chip in a single table. That lets us draw the letters and face together in one mesh while each piece moves independently. The bat can fold its wings over its eyes and peek out. When it’s done, we run the letters back to the tree.
+
+<BloomwordClip name="bloomword-article-owl" caption="The owl uses the same code. Two O’s make the eyes, three W’s make the breast feathers and two L’s make the feet." />
+
+## Why LOVED worked and LOVE didn’t
+
+One of the better bug reports from playtesting was that **LOVED** did something and **LOVE** didn’t. We’d been picking interesting words one at a time. Now a table groups related words, and a second set of rules decides how to animate each form. **LOVE** gets a heart. **LOVES** gets one for each letter. **LOVED** plays the effect backward in outline.
+
+<BloomwordClip name="bloomword-article-love" caption="LOVE, LOVES and LOVED on the same board." />
+
+## What we keep at the end of a game
+
+We wanted to let you look back over a month of puzzles. We save a small record of each finished Daily and use it to build a miniature plant carrying that day’s best word. We combine the ground, plants, letters and gifts into one mesh, so drawing that part of the island takes one draw call on the 31st, just as it did on the 1st. The little visitors beside them are pictures.
+
+<BloomwordClip name="bloomword-article-garden" caption="A test month with three weeks of play. Watch the gate as EARTH lands." />
+
+The next bit we’d like to move back into Typograph is the code that draws a whole set of letters together and lets each one follow a different joint. Another game could use that for the markings on a moving machine. We’ll leave the decision to make feet out of upside-down T’s in Bloomword.
+
+[Play Bloomword in your browser](https://play.bloomword.earth/)

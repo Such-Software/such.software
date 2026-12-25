@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { BloomwordPasses } from "@/components/bloomword-passes";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import {
@@ -19,6 +21,29 @@ import { JsonLd, articleLd, breadcrumbLd } from "@/components/seo/json-ld";
 
 import { BranchLayout } from "@/components/branch-layout";
 import { ParticleComparison } from "@/components/particle-comparison";
+
+function BloomwordBoards() {
+  return (
+    <figure className="not-prose mx-auto my-8">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {["forest", "kelp", "mushroom"].map((world) => (
+          <Image
+            key={world}
+            src={"/images/blog/bloomword-113-" + world + ".webp"}
+            alt={"An earlier Bloomword puzzle in the " + world + " environment"}
+            width={540}
+            height={960}
+            unoptimized
+            className="w-full rounded-lg last:hidden sm:last:block"
+          />
+        ))}
+      </div>
+      <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">
+        Bloomword 1.1.3. The letters A, E, P, R and Y on different boards.
+      </figcaption>
+    </figure>
+  );
+}
 
 const clipSeconds = {
   "bloomword-article-bat": 10.4,
@@ -160,6 +185,8 @@ export default async function BlogPost({ params }: Props) {
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
                 BloomwordClip,
+                BloomwordPasses,
+                BloomwordBoards,
                 GrowthComparison,
                 BranchLayout,
                 ParticleComparison,
