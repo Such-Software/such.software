@@ -47,7 +47,8 @@ export function getPost(slug: string): Post | null {
 
   const raw = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(raw);
-  if (data.draft === true) return null;
+  const preview = process.env.NODE_ENV === "development" && process.env.BLOG_PREVIEW_SLUG === slug;
+  if (data.draft === true && !preview) return null;
   const iso = data.date ?? "";
   return {
     slug,
