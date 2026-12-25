@@ -21,15 +21,25 @@ We started work on Typograph in March, about a month before we started Bloomword
 
 We divided the picture into cells. For each cell, the shader could use the brightness, depth and material of the surface behind it to pick a character from a sheet of type. Move the camera and the shader makes those decisions again. A B in the leaves might be an R a frame later. For leaves, that worked pretty well.
 
-On April 14 we checked in the first Bloomword code. The next day you could press **B** to grow a branch. Once it got 60% of the way out, a ball of foliage started to swell at the tip. By April 18 we could restrict the letters on the tree to the ones in your puzzle.
+On April 14 we checked in the first Bloomword code. The next day you could press **B** to grow a branch. Once it got 60% of the way out, a ball of foliage started to swell at the tip. By April 18 we could tell the shader to favor letters from your puzzle.
+
+<AprilTree />
 
 ## June · Why the ground curved up around the trunk
 
 The first version of Typograph described the tree and the ground with distance functions. To draw a pixel, we stepped along a ray from the camera, using the distance to the nearest surface to decide how far to step next. This is called *sphere tracing*.
 
-Look almost parallel to the ground and you can spend a very long time taking tiny steps. We set a minimum step size. That sped things up, but now a ray could step right through the ground. Near a tree, the distance to the trunk also affected the length of each step. On screen, a perfectly flat horizon bent up on either side of the tree.
+A ray traveling almost parallel to the ground can take hundreds of little steps. We set a minimum step size to speed things up. At a shallow angle, a step that large could carry a ray through the ground. The trunk changed the spacing of those steps. We traced a bend in the horizon on both sides of the trunk to that overshoot.
 
-We could straighten it by letting the steps get very small and allowing up to 400 of them per ray. The frame rate was a pretty good argument against doing that.
+Rebuilding the scene for this article turned up a second way to bend the horizon. We gave the June 13 stepping loop just two objects, a flat plane and a single trunk. Try increasing the step limit and watch the patch of sky just to the right of the tree.
+
+<JuneHorizon />
+
+The ray at the dot points slightly **up**. It can’t possibly hit the ground. It passes so close to the trunk that after a dozen steps it’s barely past the tree. If the loop runs out of steps, it returns the nearest surface at the last check. By then that’s the ground, even though the ray never touched it.
+
+On step 53 the ray finally travels beyond our 100-unit cutoff and the shader returns sky. Rays closer to the trunk take even longer. That’s the curve you see in this test.
+
+In the game we could straighten the horizon by allowing much smaller steps and raising the limit to 400. The frame rate was a pretty good argument against doing that.
 
 On June 13, Bloomword became the first game we moved to Typograph’s new mesh renderer. We let Godot draw the ground as a flat mesh. We kept the lettering shader. All it needed was the picture, the depth and a way to tell bark from leaves.
 

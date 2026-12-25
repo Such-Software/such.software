@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AprilTree, JuneHorizon } from "@/components/bloomword-history";
 import { BloomwordPasses } from "@/components/bloomword-passes";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -185,6 +186,8 @@ export default async function BlogPost({ params }: Props) {
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
                 BloomwordClip,
+                AprilTree,
+                JuneHorizon,
                 BloomwordPasses,
                 BloomwordBoards,
                 GrowthComparison,
