@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Bloomword: Daily Word Game with a Living Tree | Such Software",
     description:
-      "Bloomword is a daily word game where everyone gets the same letters and every word you find grows a living 3D typographic tree. Living Type on the web, streaks, and a bloom to share. Play free in your browser, on iOS, Android, and desktop.",
+      "Find the daily puzzle’s hidden visitor. Grow a plant word by word and explore ten worlds for free in your browser.",
     path: "/products/bloomword",
     image: "/images/blog/bloomword-growth.jpg",
     socialTitle: "Bloomword: Find the Day's Words, Grow a Living Tree",
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "Is it free?",
-    a: "Yes, free to play, with no forced ads. Premium is an optional purchase that unlocks unlimited practice and every biome. It never buys a higher score.",
+    a: "Yes. The Daily is free, with no forced ads. In the browser, all ten worlds rotate through the Daily. Premium lets you choose a world for Practice and play as many practice puzzles as you like.",
   },
   {
     q: "What platforms is it on?",
@@ -144,12 +144,14 @@ export default function BloomwordPage() {
 
         <div className="prose dark:prose-invert max-w-none mb-12">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Bloomword is a daily word game with a twist you can watch grow.
-            Everyone gets the same letters each day and races the sunset to find
-            words, and every word you find sprouts new growth on a living 3D
-            typographic tree. Keep your streak, collect the biomes, and share
-            the bloom you grew today. It is free to play in your browser, on
-            iOS and Android, and on desktop. Learn more at{" "}
+            Everyone gets the same letters each day. Every word you find grows
+            part of a plant. Spell the name of today’s hidden visitor and
+            watch the letters come to life. There are 71 visitors to find,
+            and the free Daily takes you through all ten worlds.
+          </p>
+          <p className="text-lg text-muted-foreground">
+            The new look is live in your browser and coming to phones soon.
+            The iOS, Android, and desktop apps are still on 1.1.3. Learn more at{" "}
             <a
               href="https://bloomword.earth"
               target="_blank"
@@ -163,7 +165,10 @@ export default function BloomwordPage() {
         </div>
 
         <div className="mb-12">
-          <AppButtons slug="bloomword" /><Link href="/blog/bloomword-visitors" className="inline-block text-lg font-bold underline mt-5">Preview the new visitors and see how we animate them →</Link>
+          <AppButtons slug="bloomword" />
+          <Link href="/blog/bloomword-visitors" className="inline-block text-lg font-bold underline mt-5">
+            See how we animate the visitors →
+          </Link>
         </div>
 
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>

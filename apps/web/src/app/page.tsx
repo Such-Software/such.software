@@ -56,11 +56,11 @@ export default function Home() {
           {[
             {
               title: "Bloomword",
-              tag: "Next update · Preview",
+              tag: "Live in your browser",
               reel: "bloomword-hero-bat",
-              copy: "Spell BAT and watch the letters take flight. Two B’s for wings, two A’s for ears, and a pair of upside-down T’s for feet.",
+              copy: "Spell BAT and watch two B’s turn into wings. Each daily puzzle hides one of 71 visitors. The new look comes to phones soon.",
               label: "Play today’s puzzle",
-              url: "https://play.bloomword.earth/",
+              url: "https://play.bloomword.earth",
               more: "How we built the bat",
               href: "/blog/bloomword-visitors",
               accent: "text-lime-800 dark:text-lime-300",
