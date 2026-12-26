@@ -47,7 +47,7 @@ for (const failure of ["blocked", "stalled"]) {
       const card = page.locator(arthur);
       const fallback = card.locator("[data-motion-fallback]");
       const loaded = page.waitForResponse(
-        (r) => r.url().endsWith("/arthur-motion.webp") && r.ok(),
+        (r) => r.url().endsWith("/arthur-moonride-motion.webp") && r.ok(),
       );
       await card.hover();
       await expect(fallback).toBeVisible();

@@ -120,11 +120,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // title is the whole card.
     socialTitle: post.title,
     image:
-      slug === "bloomword-bat"
-        ? "/images/blog/bloomword-growth.jpg"
-        : slug === "radiation-space-primer"
-          ? "/images/blog/photon-pair.jpg"
-          : undefined,
+      slug === "bloomword-visitors"
+        ? "/images/blog/bloomword-visitors.jpg"
+        : slug === "bloomword-bat"
+          ? "/images/blog/bloomword-growth.jpg"
+          : slug === "radiation-space-primer"
+            ? "/images/blog/photon-pair.jpg"
+            : undefined,
     publishedTime: post.date || undefined,
   });
 }

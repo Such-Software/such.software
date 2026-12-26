@@ -28,7 +28,7 @@ export default function Arthur() {
           ← Stories and science
         </Link>
         <p className="mt-6 text-sm uppercase font-bold tracking-widest text-amber-800 dark:text-amber-300">
-          Game preview · Book VII
+          Part I · Book VII
         </p>
         <h1 className="font-serif text-4xl sm:text-6xl font-bold mt-2">
           Le Morte Darthur
@@ -39,6 +39,9 @@ export default function Arthur() {
           drink. He spends the year in the kitchen. When a lady comes looking
           for a knight to rescue her sister, he asks for the job.
         </p>
+        <a href="https://play.lemortedarthur.com/" className="mt-5 inline-block rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground">
+          Play Part I
+        </a>
         {shots.map(([id, description], i) => (
           <section key={id} className="mt-8">
             {i === 1 && (
@@ -56,8 +59,8 @@ export default function Arthur() {
               width="960"
               height="540"
               className="w-full rounded-2xl bg-slate-950"
-              poster={`/showcase/reels/arthur-${id}.jpg`}
-              src={`/showcase/reels/arthur-${id}.mp4`}
+              poster={`/showcase/reels/arthur-${id}-book7.jpg`}
+              src={`/showcase/reels/arthur-${id}-book7.mp4`}
               aria-label={description}
             />
             <p className="mt-2 text-muted-foreground">

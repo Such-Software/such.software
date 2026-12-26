@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Portfolio | Such Software",
     description:
-      "Play Bloomword, preview Le Morte Darthur, explore radiation.space and browse our webshops, apps, wallets and upcoming games.",
+      "Play Bloomword, try Le Morte Darthur, explore radiation.space and browse our webshops, apps, wallets and upcoming games.",
     path: "/products",
   }),
 };
@@ -69,7 +69,7 @@ const sections: ProductSection[] = [
       {
         title: "Le Morte Darthur",
         description:
-          "A first look at Malory’s knights in motion. Watch a moonlit ride and a fight beside the fire.",
+          "Play Part I of The Kitchen Knight or watch Gareth’s first ride and a fight by the fire.",
         icon: "/images/products/arthur-initial.webp",
         href: "/products/le-morte-darthur",
       },

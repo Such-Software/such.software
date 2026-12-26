@@ -163,7 +163,7 @@ export default function BloomwordPage() {
         </div>
 
         <div className="mb-12">
-          <AppButtons slug="bloomword" /><Link href="/blog/bloomword-bat" className="inline-block text-lg font-bold underline mt-5">Watch the same words grow in two forests →</Link>
+          <AppButtons slug="bloomword" /><Link href="/blog/bloomword-visitors" className="inline-block text-lg font-bold underline mt-5">Preview the new visitors and see how we animate them →</Link>
         </div>
 
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>

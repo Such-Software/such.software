@@ -54,23 +54,25 @@ export default function Home() {
           {[
             {
               title: "Bloomword",
-              tag: "Word game",
-              reel: "bloomword-growth",
-              copy: "Five letters. Two words. Watch the same puzzle grow into a tree in one forest and a pair of mushrooms in another.",
+              tag: "Next update · Preview",
+              reel: "bloomword-hero-bat",
+              copy: "Spell BAT and watch the letters take flight. Two B’s for wings, two A’s for ears, and a pair of upside-down T’s for feet.",
               label: "Play today’s puzzle",
               url: "https://play.bloomword.earth/",
-              more: "How words grow",
-              href: "/blog/bloomword-bat",
+              more: "How we built the bat",
+              href: "/blog/bloomword-visitors",
               accent: "text-lime-800 dark:text-lime-300",
             },
             {
               title: "Le Morte Darthur",
-              tag: "Story preview",
+              tag: "Playable · Part I",
               reel: "arthur-ride",
-              lightweight: "arthur-gallop",
+              lightweight: "arthur-moonride",
               copy: "A lady asks King Arthur for a champion. She gets the kitchen boy. She has a few things to say about that.",
-              label: "Watch the preview",
-              url: "/products/le-morte-darthur",
+              label: "Play Part I",
+              url: "https://play.lemortedarthur.com/",
+              more: "Watch the scenes",
+              href: "/products/le-morte-darthur",
               accent: "text-amber-800 dark:text-amber-300",
             },
           ].map(
@@ -97,7 +99,7 @@ export default function Home() {
                     warmOnApproach={!!lightweight}
                     motionFallback={
                       lightweight
-                        ? "/showcase/reels/arthur-motion.webp"
+                        ? "/showcase/reels/arthur-moonride-motion.webp"
                         : undefined
                     }
                     webm={`/showcase/reels/${lightweight ?? reel}.webm`}
