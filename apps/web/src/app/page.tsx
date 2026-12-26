@@ -20,17 +20,19 @@ export default function Home() {
           aria-hidden="true"
           className="hero-aura pointer-events-none absolute left-1/2 top-24 sm:top-16 -z-10 h-64 w-[46rem] max-w-[92vw] rounded-full bg-[#12857e]/25 blur-3xl"
         />
-        <p className="mb-3 font-semibold text-base sm:text-lg tracking-wide text-teal-800 dark:text-teal-300">
-          Precision Engineering for Everyone
+        <p className="mb-3 text-base font-bold uppercase tracking-[0.2em] text-teal-800 dark:text-teal-300 sm:text-lg">
+          Such Software
         </p>
         <h1
           id="hero-title"
-          className="hero-title text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl md:text-7xl font-bold mb-6 pb-2"
+          className="hero-title mb-4 text-[clamp(1.875rem,11.5vw,2.875rem)] font-extrabold uppercase leading-[1.03] tracking-[-0.03em] [word-spacing:0.07em] dark:brightness-125 sm:text-[5.5vw] lg:text-[min(4.65vw,4.5rem)]"
         >
-          Games, apps, and online stores
+          <span className="block sm:inline">Precision</span>{" "}
+          Engineering{" "}
+          <span className="block lg:inline">for All</span>
         </h1>
-        <p className="max-w-xl text-xl text-muted-foreground mb-6">
-          An independent software studio in Kennett Square, Pennsylvania.
+        <p className="mb-6 text-[clamp(1rem,5vw,1.5rem)] font-medium text-slate-700 dark:text-slate-300">
+          Apps, Games, and E-commerce
         </p>
         <div className="flex flex-wrap justify-center gap-3 mb-9">
           <Link
