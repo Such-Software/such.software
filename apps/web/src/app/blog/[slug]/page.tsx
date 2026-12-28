@@ -187,6 +187,7 @@ export default async function BlogPost({ params }: Props) {
               // doing.
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               components={{
+                pre: props => <pre {...props} tabIndex={0} />,
                 BloomwordClip,
                 AprilTree,
                 JuneHorizon,

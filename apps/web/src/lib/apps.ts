@@ -48,7 +48,7 @@ export const apps: AppEntry[] = [
   {
     slug: "bloomword",
     name: "Bloomword",
-    tagline: "A daily word game where every word you find grows a living tree.",
+    tagline: "Grow a plant with words. Find the hidden visitor in today’s letters.",
     icon: "/images/products/bloomword.png",
     screen: "/images/apps/web/bloomword-pear.webp",
     screenAlt: "A Bloomword puzzle with PEAR growing on a branch above the letter tiles",

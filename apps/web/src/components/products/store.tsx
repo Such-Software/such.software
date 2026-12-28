@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type CSSProperties } from "react";
+import { track } from "@/lib/analytics";
 import Image from "next/image";
 import { catalog, showrooms, type Shop, type Item } from "@/lib/showrooms";
 import styles from "./store.module.css";
@@ -145,6 +146,7 @@ function Calendar({ item }: { item: Item }) {
             disabled={!time}
             onClick={() => {
               book(chosen);
+              track(editing ? "demo-rescheduled" : "demo-booked");
               edit(false);
               setNote(editing ? "Booking moved." : "Sample booked.");
             }}
@@ -282,6 +284,7 @@ export function Store({ shop }: { shop: Shop }) {
               {bag.length > 0 && (
                 <button
                   onClick={() => {
+                    track("demo-checkout", { shop });
                     finish(
                       "Sample order complete · $" +
                         total +

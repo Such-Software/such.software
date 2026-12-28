@@ -1,3 +1,4 @@
+import { ProductPreview } from "@/components/products/product-preview";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
@@ -62,19 +63,22 @@ export default function SuchoicePage() {
             height={80}
             className="rounded-[22%]"
           />
-          <h1 className="text-4xl md:text-5xl font-bold text-pink-600 dark:text-pink-400">
+          <h1 className="text-3xl md:text-5xl font-bold text-pink-800 dark:text-pink-400">
             SuChoice
           </h1>
         </div>
 
-        <div className="prose dark:prose-invert max-w-none mb-12">
+        <div className="mb-12 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div><div className="prose dark:prose-invert max-w-none mb-5">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Stop overthinking every decision. Eight ways to decide: flip a coin, snap a menu and let AI read it, spin the wheel, scout your city for something to do, roll 3D physics dice, settle it in a head-to-head duel, run a bracket, or take a break with the time wasters.
+            Dinner is down to three places. Spin the wheel or put two head to head. You can also flip a coin, roll dice, or turn a menu photo into a list of choices.
           </p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-5">
           <AppButtons slug="suchoice" />
+        </div></div>
+          <ProductPreview slug="suchoice" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Features</h2>

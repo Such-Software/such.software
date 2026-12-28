@@ -1,3 +1,4 @@
+import { ProductPreview } from "@/components/products/product-preview";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
@@ -61,21 +62,22 @@ export default function BauhausEchoPage() {
             height={80}
             className="rounded-[22%]"
           />
-          <h1 className="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400">
+          <h1 className="text-3xl md:text-5xl font-bold text-blue-600 dark:text-blue-400">
             Bauhaus Echo
           </h1>
         </div>
 
-        <div className="prose dark:prose-invert max-w-none mb-12">
+        <div className="mb-12 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div><div className="prose dark:prose-invert max-w-none mb-5">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            A visual memory puzzle game inspired by Bauhaus design aesthetics. 
-            Memorize arrangements of geometric tiles, watch them shuffle, then reconstruct the pattern.
-            Or unwind in Zen mode, a pressure-free sandbox where you compose with tiles at your own pace.
+            Remember the pattern. When the tiles scatter, put them back in place. In Zen mode you can take your time and make a pattern of your own.
           </p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-5">
           <BauhausEchoStoreButtons />
+        </div></div>
+          <ProductPreview slug="bauhaus-echo" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">How It Works</h2>
@@ -114,7 +116,7 @@ export default function BauhausEchoPage() {
           </Card>
         </div>
 
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground [&_a]:py-3 [&_span]:break-words">
           <Link href="/products/bauhaus-echo/privacy" className="hover:text-foreground transition-colors">
             Privacy Policy
           </Link>
@@ -127,7 +129,7 @@ export default function BauhausEchoPage() {
             Support &amp; Feedback
           </Link>
           <span>•</span>
-          <span>Contact: apps@such.software</span>
+          <a href="mailto:apps@such.software" className="underline [overflow-wrap:anywhere]">apps@such.software</a>
         </div>
       </div>
       <MobileNav />

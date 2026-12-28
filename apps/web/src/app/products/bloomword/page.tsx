@@ -1,3 +1,4 @@
+import { ProductPreview } from "@/components/products/product-preview";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
@@ -133,7 +134,7 @@ export default function BloomwordPage() {
             <span className="inline-flex items-center rounded-full bg-green-400/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-green-800 dark:text-green-400 mb-1">
               Now Live
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-green-700 dark:text-green-400 leading-none">
+            <h1 className="text-3xl md:text-5xl font-bold text-green-700 dark:text-green-400 leading-none">
               Bloomword
             </h1>
           </div>
@@ -142,7 +143,8 @@ export default function BloomwordPage() {
           Find the day&rsquo;s words. Grow a living tree.
         </p>
 
-        <div className="prose dark:prose-invert max-w-none mb-12">
+        <div className="mb-12 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div><div className="prose dark:prose-invert max-w-none mb-5">
           <p className="text-xl text-muted-foreground leading-relaxed">
             Everyone gets the same letters each day. Every word you find grows
             part of a plant. Spell the name of today’s hidden visitor and
@@ -164,11 +166,13 @@ export default function BloomwordPage() {
           </p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-5">
           <AppButtons slug="bloomword" />
           <Link href="/blog/bloomword-visitors" className="inline-block text-lg font-bold underline mt-5">
             See how we animate the visitors →
           </Link>
+        </div></div>
+          <ProductPreview slug="bloomword" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">What makes it different</h2>

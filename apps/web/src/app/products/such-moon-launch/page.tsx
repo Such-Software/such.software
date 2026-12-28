@@ -1,3 +1,4 @@
+import { ProductPreview } from "@/components/products/product-preview";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
@@ -67,28 +68,28 @@ export default function SuchMoonLaunchPage() {
           ← Back to Products
         </Link>
 
-        <h1 className="text-4xl md:text-5xl font-bold mb-2 text-amber-600 dark:text-amber-400">
+        <h1 className="text-3xl md:text-5xl font-bold mb-2 text-amber-800 dark:text-amber-400">
           Such Moon Launch
         </h1>
         <p className="text-base text-muted-foreground mb-6">Vry rocket. Much landing. Wow!</p>
 
-        <div className="prose dark:prose-invert max-w-none mb-8">
+        <div className="mb-12 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div><div className="prose dark:prose-invert max-w-none mb-5">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            A Wownero-themed pixel-art rocket arcade. Fly across the solar system, dodge Martians,
-            asteroids, gamma rays, and black holes. Collect crypto, upgrade your ship, and unlock
-            13 ship skins. 11 story levels plus a procedural endless mode, with tilt-to-steer
-            controls on mobile.
+            Getting off the pad is easy. Saving enough fuel to land is the trick. Steer past asteroids and Martians through 11 story levels, then try endless mode.
           </p>
         </div>
 
-        <div className="mb-12">
+        <div className="mb-5">
           <SuchMoonLaunchStoreButtons />
           <Link
             href="/products/such-moon-launch/leaderboard"
-            className="inline-flex items-center gap-1 mt-4 font-medium text-amber-600 dark:text-amber-400 hover:underline"
+            className="inline-flex items-center gap-1 mt-4 font-medium text-amber-800 dark:text-amber-400 hover:underline"
           >
             🏆 View the global leaderboard →
           </Link>
+        </div></div>
+          <ProductPreview slug="such-moon-launch" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">The Story</h2>
@@ -193,7 +194,7 @@ export default function SuchMoonLaunchPage() {
           </ul>
         </div>
 
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground [&_a]:py-3 [&_span]:break-words">
           <Link href="/products/such-moon-launch/privacy" className="hover:text-foreground transition-colors">
             Privacy Policy
           </Link>
@@ -206,7 +207,7 @@ export default function SuchMoonLaunchPage() {
             Support &amp; Feedback
           </Link>
           <span>•</span>
-          <span>Contact: apps@such.software</span>
+          <a href="mailto:apps@such.software" className="underline [overflow-wrap:anywhere]">apps@such.software</a>
         </div>
       </div>
       <MobileNav />

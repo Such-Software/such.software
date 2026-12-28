@@ -154,6 +154,14 @@ export default function Home() {
         </ScrollReveal>
 
         <ScrollReveal className="w-full max-w-6xl mx-auto mb-20 px-4">
+          <section className="mb-12 text-left rounded-3xl bg-emerald-950 text-white p-6 sm:p-10">
+            <h2 className="text-3xl font-bold mb-3">What happens when a client needs to reschedule?</h2>
+            <p className="text-lg max-w-2xl">Book a class at our sample studio. Move it to a different day. No account, payment, or email required.</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6">
+              <Link href="/demos/yoga" className="rounded-full px-5 py-3 bg-emerald-100 text-emerald-950 font-bold">Try the calendar →</Link>
+              <Link href="/products/webshops" className="py-3 underline underline-offset-4">See shops and pricing options</Link>
+            </div>
+          </section>
           <div className="text-left mb-12 section-container border-l-4 border-l-purple-500">
             <h2 className="text-3xl font-bold mb-3 tracking-tight text-foreground">
               Inclusive by Design

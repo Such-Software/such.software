@@ -104,13 +104,23 @@ export default function WebshopsPage() {
             Discuss a shop
           </Link>
         </div>
+        <section className="grid gap-6 md:grid-cols-2 mb-12">
+          <div>
+            <h2 className="text-2xl font-bold mb-2">What you pay for</h2>
+            <p>Ask for a fixed build price. For selected shops we can cover the build and hosting in exchange for a share of sales. We agree on the split and what counts as a sale before we start.</p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-2">What you keep</h2>
+            <p>You set prices and availability. You can export your catalog, customers, and orders. We run the servers, monitor the shop, and handle backups and updates.</p>
+          </div>
+        </section>
         <h2 className="text-3xl font-bold mb-4">Open for business</h2>
         <div className="grid sm:grid-cols-3 gap-4 mb-14">
           {[
             [
               "Occupy Wallets",
               "Artist shop",
-              "Browse originals alongside prints. Sold work stays in the gallery.",
+              "An original can sell only once. Occupy Wallets keeps sold work on display so collectors can still explore the artist’s catalog and find prints.",
               "https://occupywallets.art/us",
               "camera-man",
             ],
@@ -167,9 +177,8 @@ export default function WebshopsPage() {
           altogether.
         </p>
         <p className="max-w-3xl mb-10">
-          Our shops run on Medusa and Next.js. We handle hosting, backups and
-          updates. You can take your catalog, customers and order history with
-          you.
+          We build the storefront in Next.js and manage orders in Medusa.
+          Tell us what you sell, how you fulfill orders, and what you use today.
         </p>
         <h2 className="text-2xl md:text-3xl font-bold mb-6">Questions</h2>
         <div className="space-y-6 mb-12">

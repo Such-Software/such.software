@@ -1,3 +1,4 @@
+import { ProductPreview } from "@/components/products/product-preview";
 import { Header } from "@/components/layout/header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { Card } from "@repo/ui/components/card";
@@ -64,20 +65,22 @@ export default function VeganIqPage() {
             height={80}
             className="rounded-[22%]"
           />
-          <h1 className="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400">
+          <h1 className="text-3xl md:text-5xl font-bold text-green-800 dark:text-green-400">
             Vegan IQ
           </h1>
         </div>
 
-        <div className="prose dark:prose-invert max-w-none mb-12">
+        <div className="mb-12 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div><div className="prose dark:prose-invert max-w-none mb-5">
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Think you know your vegan facts? Vegan IQ puts your plant-based knowledge to the test with over 1,000 trivia questions across 8 categories.
-            Every question is backed by verified data from sources like the USDA, Poore & Nemecek (2018), NIH, and FAOSTAT.
+            Which ingredient in pesto usually comes from an animal? Try a round, check the source behind each answer, and compare notes in the Daily discussion.
           </p>
         </div>
 
-        <div className="mb-12">
-          <a href="https://veganiq.site/" className="inline-block mb-5 text-lg font-semibold underline">What’s in the pesto? Try three questions →</a><AppButtons slug="vegan-iq" /><p className="mt-4">Check the <a className="underline" href="https://veganiq.site/is-pesto-vegan/">recipe sources</a> or join the Daily discussion in the game.</p>
+        <div className="mb-5">
+          <a href="https://veganiq.site/" className="inline-block mb-5 text-lg font-semibold underline">Try the pesto quiz →</a><AppButtons slug="vegan-iq" /><p className="mt-4">Check the <a className="underline" href="https://veganiq.site/is-pesto-vegan/">recipe sources</a> or join the Daily discussion in the game.</p>
+        </div></div>
+          <ProductPreview slug="vegan-iq" />
         </div>
 
         <h2 className="text-2xl font-bold mb-6">Features</h2>
