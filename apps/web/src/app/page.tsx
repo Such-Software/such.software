@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { HoverVignette } from "@/components/showcase/hover-vignette";
 import { PortfolioGrid } from "@/components/portfolio/bento-grid";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -7,6 +8,12 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { HomeShell } from "@/components/landing/home-shell";
 
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  verification: {
+    other: { "p:domain_verify": "04422e1f3121a8db2482346915975bba" },
+  },
+};
 
 export default function Home() {
   return (
