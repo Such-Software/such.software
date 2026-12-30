@@ -37,7 +37,8 @@
       "@eslint/eslintrc>minimatch": "^3.1.2",
       "brace-expansion": "^2.0.3",
       "postcss": "^8.5.14",
-      "fast-uri": "^3.1.2"
+      "fast-uri": "^3.1.2",
+      "sharp": "^0.35.6"
     }
   }
 }
